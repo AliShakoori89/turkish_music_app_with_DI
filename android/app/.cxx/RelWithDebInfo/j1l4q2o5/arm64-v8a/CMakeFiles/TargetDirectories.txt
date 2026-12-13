@@ -1,0 +1,2 @@
+C:/Users/a.shakouri/StudioProjects/turkish_music_app/android/app/.cxx/RelWithDebInfo/j1l4q2o5/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/a.shakouri/StudioProjects/turkish_music_app/android/app/.cxx/RelWithDebInfo/j1l4q2o5/arm64-v8a/CMakeFiles/rebuild_cache.dir
