@@ -67,6 +67,9 @@ class FakeAudioHandler extends BaseAudioHandler implements MyAudioHandler {
   @override
   Future<void> setRepeatMode(AudioServiceRepeatMode repeatMode) async {
     repeatModes.add(repeatMode);
+    playbackState.add(
+      playbackState.value.copyWith(repeatMode: repeatMode),
+    );
   }
 
   @override
@@ -153,6 +156,40 @@ void main() {
 
   tearDown(() async {
     await bloc.close();
+  });
+
+  test('repeat one replays the same song when playback completes', () async {
+    final expectation = expectLater(
+      bloc.stream,
+      emits(isA<AudioPlayedState>()),
+    );
+
+    bloc.add(
+      PlaySongEvent(
+        currentSong: song,
+        currentAlbum: [albumTrack],
+      ),
+    );
+
+    await expectation;
+
+    bloc.add(RepeatSongEvent());
+    await Future<void>.delayed(Duration.zero);
+
+    audioHandler.playbackState.add(
+      audioHandler.playbackState.value.copyWith(
+        processingState: AudioProcessingState.completed,
+      ),
+    );
+
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(audioHandler.seekCalls, [Duration.zero]);
+    expect(audioHandler.playCalls, 2);
+
+    expect(bloc.currentSelectedSong?.id, song.id);
+    expect(recentlyPlayedRepository.savedSongs, hasLength(1));
+    expect(audioHandler.loadSongCalls, 1);
   });
 
   test('initial state is AudioControlInitial', () {

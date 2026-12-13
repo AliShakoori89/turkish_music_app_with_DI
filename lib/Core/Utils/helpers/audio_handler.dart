@@ -35,6 +35,7 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
           },
           playing: state.playing,
           processingState: _convertProcessingState(state.processingState),
+          repeatMode: playbackState.value.repeatMode,
         ),
       );
     });
@@ -176,16 +177,32 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     await _player.seek(position);
   }
 
+
   Future<void> setQueue(List<MediaItem> songs, int currentIndex) async {
-    _queue.clear();
-    _queue.addAll(songs);
+    if (songs.isEmpty) {
+      _queue.clear();
+      _currentIndex = 0;
+
+      mediaItem.add(null);
+      updateQueue([]);
+
+      return;
+    }
+
+    if (currentIndex < 0 || currentIndex >= songs.length) {
+      throw RangeError.index(currentIndex, songs, 'currentIndex');
+    }
+
+    _queue
+      ..clear()
+      ..addAll(songs);
+
     _currentIndex = currentIndex;
 
-    if (_queue.isNotEmpty) {
-      mediaItem.add(_queue[_currentIndex]);
-    }
-    updateQueue(_queue);
+    updateQueue(List<MediaItem>.unmodifiable(_queue));
+    mediaItem.add(_queue[_currentIndex]);
   }
+
 
   AudioProcessingState _convertProcessingState(ProcessingState state) {
     switch (state) {
@@ -201,13 +218,23 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     }
   }
 
+
   Future<void> loadSong(MediaItem item) async {
+    final rawUrl = item.extras?['url'];
+
+    if (rawUrl is! String || rawUrl.trim().isEmpty) {
+      throw ArgumentError('آدرس آهنگ معتبر نیست.');
+    }
+
+    final uri = Uri.tryParse(rawUrl.trim());
+
+    if (uri == null ||
+        !uri.hasScheme ||
+        (uri.scheme != 'http' && uri.scheme != 'https')) {
+      throw ArgumentError('فرمت آدرس آهنگ معتبر نیست.');
+    }
+
+    await _player.setUrl(uri.toString());
     mediaItem.add(item);
-
-    final url = Uri.encodeFull(item.extras?['url']);
-
-    await _player.setUrl(url); // فقط اینجا صدا بزن
-
-    // پوزیشن صفر بشه → کاملاً طبیعی چون آهنگ تازه عوض شده
   }
 }

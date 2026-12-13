@@ -48,29 +48,34 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     required this.miniPlayerRepo,
     required this.saveCurrentSong,
   }) : super(AudioControlInitial()) {
+
     _audioStream = audioHandler.playbackState.listen((playbackState) async {
-      if (playbackState.processingState == AudioProcessingState.completed) {
-        if (kDebugMode) {
-          print("playbackState.toString()");
-          print(playbackState.repeatMode.toString());
-          print("playbackState.toString()");
+      if (playbackState.processingState != AudioProcessingState.completed) {
+        return;
+      }
+
+      if (_isHandlingCompletion) return;
+
+      _isHandlingCompletion = true;
+
+      try {
+        if (playbackState.repeatMode == AudioServiceRepeatMode.one) {
+          // تکرار همان آهنگ از ابتدا
+          await audioHandler.seek(Duration.zero);
+          unawaited(audioHandler.play());
+        } else {
+          // پخش آهنگ بعدی
+          add(SongCompletedEvent());
         }
-
-        // if (playbackState.repeatMode == AudioServiceRepeatMode.none){
-        if (_isHandlingCompletion) return;
-        _isHandlingCompletion = true;
-        add(SongCompletedEvent());
-
-        // Ø¨Ø¹Ø¯ Ø§Ø² ÛŒÚ© Ù„Ø­Ø¸Ù‡ Ø§Ø¬Ø§Ø²Ù‡ Ø¨Ø¯Ù‡ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø§Ø¬Ø±Ø§ Ø¨Ø´Ù‡
-        await Future.delayed(const Duration(milliseconds: 300));
+      } catch (e) {
+        if (kDebugMode) {
+          debugPrint('Error handling song completion: $e');
+        }
+      } finally {
         _isHandlingCompletion = false;
-        // }else{
-        //     await audioHandler.seek(Duration.zero);
-        //     await audioHandler.play();
-        //     return;
-        //   }
       }
     });
+
 
     on<PlaySongEvent>((event, emit) async {
       _currentSelectedSong = event.currentSong;
@@ -198,84 +203,100 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     }
   }
 
+
   Future<void> _playCurrentSong(Emitter<AudioControlState> emit) async {
-    if (_currentSelectedSong == null) return;
+    final selectedSong = _currentSelectedSong;
+    final album = _currentAlbum;
 
-    // Ø°Ø®ÛŒØ±Ù‡ Ø¯Ø± Recently Played
-    await saveRecentlyPlayedSong(
-      RecentlyPlayedSongEntity(
-        id: _currentSelectedSong!.id,
-        singerName: _currentSelectedSong!.singerName,
-        albumId: _currentSelectedSong!.albumId,
-        minute: _currentSelectedSong!.minute,
-        fileSource: _currentSelectedSong!.fileSource,
-        second: _currentSelectedSong!.second,
-        imageSource: _currentSelectedSong!.imageSource,
-        name: _currentSelectedSong!.name,
-        translation: _currentSelectedSong!.translation,
-      ),
+    if (selectedSong == null) return;
+
+    if (album == null || album.isEmpty) {
+      throw StateError('لیست آهنگ‌ها خالی است.');
+    }
+
+    if (selectedSong.id == null) {
+      throw StateError('شناسه آهنگ انتخاب‌شده معتبر نیست.');
+    }
+
+    final nowIndex = album.indexWhere(
+          (song) => song.id == selectedSong.id,
     );
 
-    // Ø¨Ø±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ù…ÛŒÙ†ÛŒ Ù¾Ù„ÛŒØ±
-    miniPlayerRepo.saveToMiniPlayer(
-      MiniPlayerModel(
-        songID: _currentSelectedSong!.id,
-        songName: _currentSelectedSong!.name,
-        songsSingerName: _currentSelectedSong!.singerName,
-        songImagePath: _currentSelectedSong!.imageSource,
-        songFilePath: _currentSelectedSong!.fileSource,
-        minute: _currentSelectedSong!.minute,
-        second: _currentSelectedSong!.second,
-        categoryID: 0,
-        albumID: _currentSelectedSong!.albumId,
-        songList: _currentAlbum,
-        translation: _currentSelectedSong!.translation,
-      ),
-    );
-
-    // ØªØ¨Ø¯ÛŒÙ„ Ø¢Ù„Ø¨ÙˆÙ… Ø¨Ù‡ MediaItem queue
-    final List<MediaItem> mediaQueue = _currentAlbum!.map((song) {
-      return MediaItem(
-        id: song.id.toString(),
-        album: song.albumId.toString(),
-        title: song.name!,
-        artist: song.singerName,
-        artUri: Uri.parse(song.imageSource!),
-        duration: Duration(
-          minutes: int.parse(song.minute!),
-          seconds: int.parse(song.second!),
-        ),
-        extras: {"url": song.fileSource},
-      );
-    }).toList();
-
-    // Ø¨Ø±Ø±Ø³ÛŒ index Ø¢Ù‡Ù†Ú¯ Ø¬Ø§Ø±ÛŒ
-    final nowIndex =
-        _currentAlbum!.indexWhere((s) => s.id == _currentSelectedSong!.id);
-
-    // Ø§Ú¯Ø± queue Ø®Ø§Ù„ÛŒ Ø§Ø³Øª ÛŒØ§ ØªØºÛŒÛŒØ± Ú©Ø±Ø¯Ù‡
-    queue = mediaQueue;
+    if (nowIndex < 0) {
+      throw StateError('آهنگ انتخاب‌شده در صف وجود ندارد.');
+    }
 
     try {
-      // ÙÙ‚Ø· ÙˆÙ‚ØªÛŒ Ø¢Ù‡Ù†Ú¯ Ø¬Ø¯ÛŒØ¯ Ø§Ø³Øª load Ú©Ù†ÛŒÙ…
-      if (_currentMediaItem == null ||
-          _currentMediaItem?.id != _currentSelectedSong!.id.toString()) {
-        await audioHandler.setQueue(queue, nowIndex);
+      final mediaQueue = album.map((song) {
+        return MediaItem(
+          id: song.id.toString(),
+          album: song.albumId.toString(),
+          title: song.name ?? '',
+          artist: song.singerName,
+          artUri: Uri.tryParse(song.imageSource ?? ''),
+          duration: Duration(
+            minutes: int.tryParse(song.minute ?? '') ?? 0,
+            seconds: int.tryParse(song.second ?? '') ?? 0,
+          ),
+          extras: {
+            'url': song.fileSource,
+          },
+        );
+      }).toList();
 
-        final mediaItemToPlay = queue[nowIndex];
+      final mediaItemToPlay = mediaQueue[nowIndex];
+
+      // همیشه صف Handler را به‌روز می‌کنیم.
+      await audioHandler.setQueue(mediaQueue, nowIndex);
+      queue = mediaQueue;
+
+      // فقط در صورت تغییر آهنگ یا آدرس فایل، آهنگ را بارگذاری می‌کنیم.
+      final shouldLoadSong =
+          _currentMediaItem?.id != mediaItemToPlay.id ||
+              _currentMediaItem?.extras?['url'] !=
+                  mediaItemToPlay.extras?['url'];
+
+      if (shouldLoadSong) {
+        await audioHandler.loadSong(mediaItemToPlay);
         _currentMediaItem = mediaItemToPlay;
-        await audioHandler.loadSong(mediaItemToPlay); // <-- load Ø¢Ù‡Ù†Ú¯ Ø¬Ø¯ÛŒØ¯
       }
 
-      // Ù‡Ù…ÛŒØ´Ù‡ play ÛŒØ§ resume
-      await audioHandler.play();
+      await saveRecentlyPlayedSong(
+        RecentlyPlayedSongEntity(
+          id: selectedSong.id,
+          singerName: selectedSong.singerName,
+          albumId: selectedSong.albumId,
+          minute: selectedSong.minute,
+          fileSource: selectedSong.fileSource,
+          second: selectedSong.second,
+          imageSource: selectedSong.imageSource,
+          name: selectedSong.name,
+          translation: selectedSong.translation,
+        ),
+      );
 
-      // queue Ùˆ current index Ø±Ø§ Ø¨Ù‡ audioHandler Ø¨Ø¯Ù‡ÛŒÙ…
-      // await audioHandler.setQueue(queue, nowIndex);
+      await miniPlayerRepo.saveToMiniPlayer(
+        MiniPlayerModel(
+          songID: selectedSong.id,
+          songName: selectedSong.name,
+          songsSingerName: selectedSong.singerName,
+          songImagePath: selectedSong.imageSource,
+          songFilePath: selectedSong.fileSource,
+          minute: selectedSong.minute,
+          second: selectedSong.second,
+          categoryID: 0,
+          albumID: selectedSong.albumId,
+          songList: album,
+          translation: selectedSong.translation,
+        ),
+      );
+
+      await audioHandler.play();
     } catch (e) {
       if (kDebugMode) {
-        print("ðŸš¨ Error in play: $e");
+        debugPrint('Error in _playCurrentSong: $e');
       }
+      rethrow;
     }
   }
 
