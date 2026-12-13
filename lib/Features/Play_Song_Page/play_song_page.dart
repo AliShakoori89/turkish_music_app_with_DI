@@ -8,7 +8,7 @@ import '../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/mini_player_model.dart';
-import 'Data/save_song_model.dart';
+import '../../data/data_base/models/save_song_model.dart';
 import 'Presentation/Bloc/play_button_state_bloc/bloc.dart';
 import 'Presentation/Bloc/play_button_state_bloc/event.dart';
 import 'Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
@@ -71,8 +71,6 @@ class PlaySongPageState extends State<PlaySongPage>
       String translation = data['translation'] as String;
       List<AlbumDataMusicModel> songList =
           data['albumSongList'] as List<AlbumDataMusicModel>;
-      BlocProvider.of<PlaylistBloc>(context)
-          .add(SearchSongIDEvent(songID: songID));
 
       MiniPlayerModel song = MiniPlayerModel(
           songID: songID,
@@ -95,21 +93,13 @@ class PlaySongPageState extends State<PlaySongPage>
           .read<PlayButtonStateBloc>()
           .add(SetPlayButtonStateEvent(playButtonState: true));
 
-      miniPlayerRepo.saveToMiniPlayer(
-        MiniPlayerModel(
-            songID: songID,
-            songName: songName,
-            songsSingerName: singerName,
-            songImagePath: songImage,
-            songFilePath: songFile,
-            minute: songDataModel.minute,
-            second: songDataModel.second,
-            categoryID: categoryID,
-            albumID: albumID,
-            songList: songList,
-            translation: translation),
-      );
     });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -147,10 +137,6 @@ class PlaySongPageState extends State<PlaySongPage>
                 imageFilePath: songImage,
                 songName: songName,
                 translation: state.songModel.translation);
-
-            // BlocProvider.of<RecentlyPlaySongBloc>(context).add(
-            //     SavePlayedSongIDToRecentlyPlayedEvent(
-            //         recentlyPlayedSongIdModel: recentlyPlayedSongIdModel));
 
             return ImagePixels(
                 imageProvider: NetworkImage(state.songModel.imageSource ?? ""),

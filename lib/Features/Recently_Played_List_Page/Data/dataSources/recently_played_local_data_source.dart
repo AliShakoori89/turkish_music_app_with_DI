@@ -1,4 +1,4 @@
-﻿import 'package:ritim/Features/Play_Song_Page/Data/save_song_model.dart';
+﻿import 'package:ritim/data/data_base/models/save_song_model.dart';
 
 abstract interface class RecentlyPlayedLocalDataSource {
   Future<List<SaveSongModel>> getAllRecentlyPlayedSongs();

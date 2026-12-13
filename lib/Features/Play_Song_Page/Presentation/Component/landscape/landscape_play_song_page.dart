@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
-import '../../../Data/save_song_model.dart';
+import '../../../../../data/data_base/models/save_song_model.dart';
 import '../container_all_songs_list.dart';
 import '../download_button.dart';
 import '../favorite.dart';

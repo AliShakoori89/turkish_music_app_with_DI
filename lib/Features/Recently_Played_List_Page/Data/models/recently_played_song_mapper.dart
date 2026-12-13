@@ -1,4 +1,4 @@
-﻿import 'package:ritim/Features/Play_Song_Page/Data/save_song_model.dart';
+﻿import 'package:ritim/data/data_base/models/save_song_model.dart';
 import '../../Domain/entities/recently_played_song_entity.dart';
 
 class RecentlyPlayedSongMapper {

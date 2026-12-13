@@ -3,7 +3,7 @@ import '../../../Domain/entities/recently_played_song_entity.dart';
 
 enum RecentlyPlaySongStatus { initial, success, error, loading }
 
-extension RecentliPlaySongStatusX on RecentlyPlaySongStatus {
+extension RecentlyPlaySongStatusX on RecentlyPlaySongStatus {
   bool get isInitial => this == RecentlyPlaySongStatus.initial;
   bool get isSuccess => this == RecentlyPlaySongStatus.success;
   bool get isError => this == RecentlyPlaySongStatus.error;

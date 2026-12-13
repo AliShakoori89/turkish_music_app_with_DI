@@ -7,7 +7,7 @@ import '../../../../main.dart';
 import '../../../Download_Page/Presentation/Bloc/download_bloc/bloc.dart';
 import '../../../Download_Page/Presentation/Bloc/download_bloc/event.dart';
 import '../../../Download_Page/Presentation/Bloc/download_bloc/state.dart';
-import '../../Data/save_song_model.dart';
+import '../../../../data/data_base/models/save_song_model.dart';
 
 class DownloadButton extends StatefulWidget {
   final String songFilePath;

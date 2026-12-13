@@ -1,4 +1,4 @@
-﻿import 'package:ritim/Features/Play_Song_Page/Data/save_song_model.dart';
+﻿import 'package:ritim/data/data_base/models/save_song_model.dart';
 
 import '../../../../../data/data_base/data_base.dart';
 import 'recently_played_local_data_source.dart';

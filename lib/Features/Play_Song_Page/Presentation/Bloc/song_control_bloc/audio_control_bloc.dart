@@ -4,8 +4,8 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../Core/Utils/helpers/audio_handler.dart';
-import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
-import '../../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
+import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
+import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../Domain/mini_playing_container_repository.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 import '../../../Data/mini_player_model.dart';
@@ -75,14 +75,14 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     on<PlaySongEvent>((event, emit) async {
       _currentSelectedSong = event.currentSong;
       _currentAlbum = event.currentAlbum;
-      _playCurrentSong(emit);
+      await _playCurrentSong(emit);
       emit(AudioPlayedState(songModel: _currentSelectedSong!));
     });
 
     on<PlaySelectedSongEvent>((event, emit) async {
       _currentSelectedSong = event.currentSong;
       _currentAlbum = event.currentAlbum;
-      _playCurrentSong(emit);
+      await _playCurrentSong(emit);
       emit(AudioPlayedState(songModel: _currentSelectedSong!));
       event.playlistBloc
           .add(SearchSongIDEvent(songID: _currentSelectedSong!.id!));

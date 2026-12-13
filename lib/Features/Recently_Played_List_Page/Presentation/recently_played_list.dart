@@ -15,11 +15,14 @@ class RecentlyPlaylist extends StatefulWidget {
 }
 
 class _RecentlyPlaylistState extends State<RecentlyPlaylist> {
+
   @override
   void initState() {
-    BlocProvider.of<RecentlyPlaySongBloc>(context)
-        .add(GetAllPlayedSongsEvent());
     super.initState();
+
+    context
+        .read<RecentlyPlaySongBloc>()
+        .add(GetAllPlayedSongsEvent());
   }
 
   @override

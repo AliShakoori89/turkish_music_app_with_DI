@@ -1,5 +1,5 @@
 ﻿import 'package:flutter_test/flutter_test.dart';
-import 'package:ritim/Features/Play_Song_Page/Data/save_song_model.dart';
+import 'package:ritim/data/data_base/models/save_song_model.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Data/dataSources/recently_played_local_data_source.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Data/repositories/recently_play_song_repository_impl.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/entities/recently_played_song_entity.dart';

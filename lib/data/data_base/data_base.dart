@@ -4,7 +4,7 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
-import '../../Features/Play_Song_Page/Data/save_song_model.dart';
+import 'models/save_song_model.dart';
 
 class DatabaseHelper {
   DatabaseHelper._privateConstructor();
