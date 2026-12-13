@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
-
+import 'database_migration.dart';
 import 'models/save_song_model.dart';
 
 class DatabaseHelper {
@@ -11,8 +11,7 @@ class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._privateConstructor();
 
   static const _databaseName = "MusicDatabase.db";
-  static const _databaseVersion = 2; // نسخه رو عوض کردم که migration انجام بشه
-
+  static const _databaseVersion = 3;
   static const recentlyPlaylistTable = 'RecentlyPlaylistTable';
 
   // نام ستون‌ها
@@ -58,17 +57,23 @@ class DatabaseHelper {
         $columnRecentlyPlayedAlbumName TEXT,
         $columnRecentlyPlayedAudioFileAlbumId INTEGER,
         $columnRecentlyPlayedTranslation TEXT,
-        $columnRecentlyPlayedPlayedAt INTEGER DEFAULT (cast(strftime('%s', 'now') as int))
+        $columnRecentlyPlayedPlayedAt INTEGER DEFAULT (cast(strftime('%s', 'now') as int) * 1000)
       )
     ''');
   }
 
   // اگر کاربر قبلاً اپ رو نصب کرده بود، جدول قدیمی رو حذف می‌کنیم و دوباره می‌سازیم
-  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 2) {
-      await db.execute('DROP TABLE IF EXISTS $recentlyPlaylistTable');
-      await _onCreate(db, newVersion);
-    }
+
+  Future<void> _onUpgrade(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    await DatabaseMigration.migrate(
+      db,
+      oldVersion,
+      newVersion,
+    );
   }
 
   // ذخیره آهنگ: اول حذف کن، بعد دوباره اضافه کن → همیشه جدیدترین بالا باشه
