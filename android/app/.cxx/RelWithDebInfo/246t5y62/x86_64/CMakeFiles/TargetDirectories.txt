@@ -1,2 +1,0 @@
-C:/Users/alish/Documents/Flutter Projects/turkish_music_app/android/app/.cxx/RelWithDebInfo/246t5y62/x86_64/CMakeFiles/edit_cache.dir
-C:/Users/alish/Documents/Flutter Projects/turkish_music_app/android/app/.cxx/RelWithDebInfo/246t5y62/x86_64/CMakeFiles/rebuild_cache.dir
