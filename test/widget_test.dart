@@ -19,7 +19,7 @@ import 'package:ritim/Features/Main_Page/Presentation/Bloc/internet_connection_b
 
 import 'package:ritim/Features/New_Song_Page/Domain/repositories/new_song_repository.dart';
 import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/bloc.dart';
-import 'package:ritim/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 import 'package:ritim/Features/Play_Song_Page/Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
 import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/repositories/recently_play_song_repository.dart';
@@ -47,7 +47,8 @@ import 'package:ritim/Features/Privacy_Screen_Page/Domain/useCases/get_privacy_a
 
 class FakeMyAudioHandler extends BaseAudioHandler implements MyAudioHandler {
   @override
-  MiniPlayerRepo get miniPlayerRepo => getIt<MiniPlayerRepo>();
+  MiniPlayerRepository get miniPlayerRepo =>
+      getIt<MiniPlayerRepository>();
 
   @override
   Future<void> stop() async {}
@@ -387,7 +388,7 @@ void main() {
       expect(
         identical(
           first.miniPlayerRepo,
-          getIt<MiniPlayerRepo>(),
+          getIt<MiniPlayerRepository>(),
         ),
         isTrue,
       );

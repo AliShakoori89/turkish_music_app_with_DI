@@ -5,7 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../../../Core/DI/injection.dart';
 import '../../Home_Page/Presentation/home_page.dart';
 import '../../Play_Song_Page/Presentation/Component/mini_palying_container.dart';
-import '../../Play_Song_Page/Domain/mini_playing_container_repository.dart';
+import '../../Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 import '../../Profile_Page/Presentation/profile_page.dart';
 import '../../Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/bloc.dart';
 import '../../Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/event.dart';
@@ -26,7 +26,8 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int currentRoute = 0;
   DateTime? lastPressedAt;
-  final MiniPlayerRepo miniPlayerRepo = getIt<MiniPlayerRepo>();
+  final MiniPlayerRepository miniPlayerRepo =
+  getIt<MiniPlayerRepository>();
 
   @override
   void initState() {

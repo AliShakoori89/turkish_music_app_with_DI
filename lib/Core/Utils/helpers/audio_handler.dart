@@ -1,12 +1,13 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:just_audio/just_audio.dart';
-import '../../../Features/Play_Song_Page/Data/mini_player_model.dart';
+import '../../../Features/Play_Song_Page/Data/models/mini_player_model.dart';
 import '../../../Features/Singer_Page/Data/models/album_model.dart';
-import '../../../Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
+import '../../../Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
+
 
 class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
-  final MiniPlayerRepo miniPlayerRepo;
+  final MiniPlayerRepository miniPlayerRepo;
 
   final _player = AudioPlayer(
     handleAudioSessionActivation: true, // Helps with media session handling

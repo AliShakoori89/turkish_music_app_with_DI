@@ -75,7 +75,6 @@ import '../../Features/Play_Song_Page/Data/dataSources/current_song_local_data_s
 import '../../Features/Play_Song_Page/Data/repositories/current_song_repository_impl.dart';
 import '../../Features/Play_Song_Page/Data/repositories/loop_button_state_repository_impl.dart';
 import '../../Features/Play_Song_Page/Data/repositories/play_button_state_repository_impl.dart';
-import '../../Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
 import '../../Features/Play_Song_Page/Domain/repositories/current_song_repository.dart';
 import '../../Features/Play_Song_Page/Domain/repositories/loop_button_state_repository.dart';
 import '../../Features/Play_Song_Page/Domain/repositories/play_button_state_repository.dart';
@@ -87,6 +86,9 @@ import '../../Features/Play_Song_Page/Domain/useCases/set_play_button_state.dart
 import '../../Features/Play_Song_Page/Presentation/Bloc/loop_button_state_bloc/bloc.dart';
 import '../../Features/Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
 import '../../Features/Play_Song_Page/Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
+import '../../Features/Play_Song_Page/Data/dataSources/mini_player_local_data_source.dart';
+import '../../Features/Play_Song_Page/Data/repositories/mini_player_repository_impl.dart';
+import '../../Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 
 // Playlist
 import '../../Features/Playlist_Page/Data/dataSources/playlist_remote_data_source.dart';
@@ -210,6 +212,10 @@ void configureDependencies({
         () => ButtonStateLocalDataSource(),
   );
 
+  getIt.registerLazySingleton<MiniPlayerLocalDataSource>(
+        () => MiniPlayerLocalDataSource(),
+  );
+
   getIt.registerLazySingleton<CurrentSongLocalDataSource>(
         () => CurrentSongLocalDataSource(),
   );
@@ -330,8 +336,10 @@ void configureDependencies({
     ),
   );
 
-  getIt.registerLazySingleton<MiniPlayerRepo>(
-        () => MiniPlayerRepo(),
+  getIt.registerLazySingleton<MiniPlayerRepository>(
+        () => MiniPlayerRepositoryImpl(
+      getIt<MiniPlayerLocalDataSource>(),
+    ),
   );
 
   // Playlist
@@ -626,7 +634,7 @@ void configureDependencies({
         () => AudioControlBloc(
       audioHandler: getIt<MyAudioHandler>(),
       saveRecentlyPlayedSong: getIt<SaveRecentlyPlayedSong>(),
-      miniPlayerRepo: getIt<MiniPlayerRepo>(),
+      miniPlayerRepo: getIt<MiniPlayerRepository>(),
       saveCurrentSong: getIt<SaveCurrentSong>(),
     ),
   );

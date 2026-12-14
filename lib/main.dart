@@ -20,10 +20,10 @@ import 'Features/Home_Page/Presentation/Bloc/New_Album_Bloc/bloc.dart';
 import 'Features/Main_Page/Presentation/Bloc/internet_connection_bloc/bloc.dart';
 import 'Features/Main_Page/Presentation/main_page.dart';
 import 'Features/New_Song_Page/Presentation/Bloc/new_song_bloc/bloc.dart';
+import 'Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 import 'Features/Play_Song_Page/Presentation/Bloc/loop_button_state_bloc/bloc.dart';
 import 'Features/Play_Song_Page/Presentation/Bloc/play_button_state_bloc/bloc.dart';
 import 'Features/Play_Song_Page/Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
-import 'Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
 import 'Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import 'Features/Privacy_Screen_Page/Presentation/privacy_screen.dart';
 import 'Features/Profile_Page/Presentation/Bloc/user_bloc/fetch_user_bloc/bloc.dart';
@@ -61,7 +61,7 @@ FutureOr<void> main() async {
   // Init Audio Handler
   audioHandler = await AudioService.init(
     builder: () => MyAudioHandler(
-      miniPlayerRepo: getIt<MiniPlayerRepo>(),
+      miniPlayerRepo: getIt<MiniPlayerRepository>(),
     ),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.mycompany.myapp.channel.audio',

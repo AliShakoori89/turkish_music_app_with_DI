@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ritim/Features/Play_Song_Page/Presentation/Component/play_button.dart';
-import 'package:ritim/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 import '../../../../Core/DI/injection.dart';
 import '../../../../Core/Utils/widgets/singer_name_track_name_image.dart';
 import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
@@ -22,7 +22,8 @@ class MiniPlayingContainer extends StatefulWidget {
 
 class _MiniPlayingContainerState extends State<MiniPlayingContainer>
     with SingleTickerProviderStateMixin {
-  final MiniPlayerRepo currentSong = getIt<MiniPlayerRepo>();
+  final MiniPlayerRepository currentSong =
+  getIt<MiniPlayerRepository>();
   late AnimationController _appearanceController;
   late Animation<double> _fadeAnimation;
 

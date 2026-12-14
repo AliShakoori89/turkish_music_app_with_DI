@@ -4,7 +4,6 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ritim/Core/Utils/helpers/audio_handler.dart';
-import 'package:ritim/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
 import 'package:ritim/Features/Play_Song_Page/Domain/repositories/current_song_repository.dart';
 import 'package:ritim/Features/Play_Song_Page/Domain/entities/current_song_entity.dart';
 import 'package:ritim/Features/Play_Song_Page/Domain/useCases/save_current_song.dart';
@@ -14,10 +13,14 @@ import 'package:ritim/Features/Recently_Played_List_Page/Domain/repositories/rec
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/useCases/save_recently_played_song.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import 'package:ritim/Features/Play_Song_Page/Data/dataSources/mini_player_local_data_source.dart';
+import 'package:ritim/Features/Play_Song_Page/Data/repositories/mini_player_repository_impl.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 
 class FakeAudioHandler extends BaseAudioHandler implements MyAudioHandler {
+
   @override
-  final MiniPlayerRepo miniPlayerRepo;
+  final MiniPlayerRepository miniPlayerRepo;
 
   int playCalls = 0;
   int pauseCalls = 0;
@@ -106,11 +109,11 @@ class FakeCurrentSongRepository implements CurrentSongRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late MiniPlayerRepo miniPlayerRepo;
   late FakeAudioHandler audioHandler;
   late FakeRecentlyPlayedSongRepository recentlyPlayedRepository;
   late FakeCurrentSongRepository currentSongRepository;
   late AudioControlBloc bloc;
+  late MiniPlayerRepository miniPlayerRepository;
 
   final song = SongDataModel(
     id: 1,
@@ -139,8 +142,11 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
 
-    miniPlayerRepo = MiniPlayerRepo();
-    audioHandler = FakeAudioHandler(miniPlayerRepo);
+    miniPlayerRepository = MiniPlayerRepositoryImpl(
+      MiniPlayerLocalDataSource(),
+    );
+
+    audioHandler = FakeAudioHandler(miniPlayerRepository);
 
     recentlyPlayedRepository = FakeRecentlyPlayedSongRepository();
     currentSongRepository = FakeCurrentSongRepository();
@@ -149,7 +155,7 @@ void main() {
       audioHandler: audioHandler,
       saveRecentlyPlayedSong:
           SaveRecentlyPlayedSong(recentlyPlayedRepository),
-      miniPlayerRepo: miniPlayerRepo,
+      miniPlayerRepo: miniPlayerRepository,
       saveCurrentSong: SaveCurrentSong(currentSongRepository),
     );
   });
