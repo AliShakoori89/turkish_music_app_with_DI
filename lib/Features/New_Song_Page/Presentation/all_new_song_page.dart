@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ritim/Core/Utils/widgets/dynamic_background.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
-import '../../Play_Song_Page/play_song_page.dart';
+import '../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../Singer_Page/Data/models/album_model.dart';
 import 'Bloc/new_song_bloc/bloc.dart';
 import 'Bloc/new_song_bloc/event.dart';

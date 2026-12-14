@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
-import '../../../../Play_Song_Page/play_song_page.dart';
+import '../../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../../Data/models/album_model.dart';
 import '../../../Domain/entities/singer_entity.dart';
 import '../../Bloc/album_bloc/state.dart';

@@ -6,7 +6,7 @@ import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 
 import '../../../../Core/Utils/widgets/song_card.dart';
 import '../../../Play_Song_Page/Data/song_model.dart';
-import '../../../Play_Song_Page/play_song_page.dart';
+import '../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../Bloc/recently_play_song_bloc/state.dart';
 import 'bottom_log.dart';
 

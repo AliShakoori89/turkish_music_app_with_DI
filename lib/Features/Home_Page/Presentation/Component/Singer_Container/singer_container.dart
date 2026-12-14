@@ -50,6 +50,7 @@ class _SingerContainerState extends State<SingerContainer> {
               TitleText(
                 title: "Singer",
                 haveSeeAll: true,
+                destination: SeeAllDestination.singers,
                 allSinger: allSinger,
               ),
               const SizedBox(height: 10),

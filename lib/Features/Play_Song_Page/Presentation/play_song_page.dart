@@ -3,17 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_pixels/image_pixels.dart';
 import 'package:ritim/Features/Play_Song_Page/Domain/mini_playing_container_repository.dart';
-import '../../Core/DI/injection.dart';
-import '../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
-import '../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
+import '../../../Core/DI/injection.dart';
+import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
+import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/mini_player_model.dart';
-import '../../data/data_base/models/save_song_model.dart';
-import 'Presentation/Bloc/play_button_state_bloc/bloc.dart';
-import 'Presentation/Bloc/play_button_state_bloc/event.dart';
-import 'Presentation/Bloc/song_control_bloc/audio_control_bloc.dart';
-import 'Presentation/Component/landscape/landscape_play_song_page.dart';
-import 'Presentation/Component/portrait/portrait_play_song_page.dart';
+import '../../../data/data_base/models/save_song_model.dart';
+import 'Bloc/play_button_state_bloc/bloc.dart';
+import 'Bloc/play_button_state_bloc/event.dart';
+import 'Bloc/song_control_bloc/audio_control_bloc.dart';
+import 'Component/landscape/landscape_play_song_page.dart';
+import 'Component/portrait/portrait_play_song_page.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
 
 class PlaySongPage extends StatefulWidget {

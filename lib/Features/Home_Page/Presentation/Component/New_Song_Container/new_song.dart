@@ -12,7 +12,7 @@ import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/blo
 import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/event.dart';
 import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/state.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
-import '../../../../Play_Song_Page/play_song_page.dart';
+import '../../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../../../Singer_Page/Data/models/album_model.dart';
 
 class NewSong extends StatefulWidget {

@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../../Play_Song_Page/Data/song_model.dart';
-import '../../../Play_Song_Page/play_song_page.dart';
+import '../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../../Singer_Page/Data/models/album_model.dart';
 import '../../../Singer_Page/Presentation/Bloc/album_bloc/bloc.dart';
 import '../../../Singer_Page/Presentation/Bloc/album_bloc/state.dart';

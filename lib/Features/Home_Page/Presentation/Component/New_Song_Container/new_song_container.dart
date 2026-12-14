@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+
 import '../../../../../Core/Utils/widgets/title.dart';
 import 'new_song.dart';
 
@@ -10,17 +12,14 @@ class NewMusicContainer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          height: 10,
-        ),
-        TitleText(
-          title: "New Songs",
+        const SizedBox(height: 10),
+        const TitleText(
+          title: 'New Songs',
           haveSeeAll: true,
+          destination: SeeAllDestination.newSongs,
         ),
         NewSong(),
-        SizedBox(
-          height: 30,
-        ),
+        const SizedBox(height: 30),
       ],
     );
   }

@@ -7,11 +7,11 @@ import '../../Features/Search_Page/Presentation/search_page.dart';
 import '../../Features/All_Singer_Page/Presentation/all_singer_page.dart';
 import '../../Features/New_Song_Page/Presentation/all_new_song_page.dart';
 import '../../Features/Download_Page/Presentation/download_page.dart';
-import '../../Features/Playlist_Page/playlist_page.dart';
+import '../../Features/Playlist_Page/Presentation/playlist_page.dart';
 import '../../Features/Singer_Page/Presentation/singer_page.dart';
 import '../../Features/Singer_Page/Domain/entities/singer_entity.dart';
 import '../../Features/Category_Songs_Page/Presentation/category_songs_page.dart';
-import '../../Features/Play_Song_Page/play_song_page.dart';
+import '../../Features/Play_Song_Page/Presentation/play_song_page.dart';
 import '../Utils/widgets/custom_indicator.dart';
 
 class AppRouter {

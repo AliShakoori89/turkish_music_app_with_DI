@@ -12,7 +12,7 @@ import '../../Bloc/New_Album_Bloc/event.dart';
 import '../New_Song_Container/new_music_shimmer_container.dart';
 import '../../../../../Core/Utils/widgets/under_image_singer_and_song_name.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
-import '../../../../Play_Song_Page/play_song_page.dart';
+import '../../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../custom_error_text.dart';
 import 'new_album_shimmer_container.dart';
 

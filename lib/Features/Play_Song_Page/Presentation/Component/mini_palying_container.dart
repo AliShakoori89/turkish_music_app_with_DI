@@ -8,7 +8,7 @@ import '../../../../Core/DI/injection.dart';
 import '../../../../Core/Utils/widgets/singer_name_track_name_image.dart';
 import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../Data/song_model.dart';
-import '../../play_song_page.dart';
+import '../play_song_page.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
 import '../Bloc/song_control_bloc/audio_control_bloc.dart';

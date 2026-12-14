@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../Core/Utils/widgets/song_card.dart';
 import '../../../Play_Song_Page/Data/song_model.dart';
-import '../../../Play_Song_Page/play_song_page.dart';
+import '../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../../Singer_Page/Data/models/album_model.dart';
 import '../../Data/category_model.dart';
 import '../Bloc/category_item_bloc/state.dart';

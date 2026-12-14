@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../Features/Download_Page/Presentation/download_page.dart';
-import '../../../Features/Playlist_Page/playlist_page.dart';
+import '../../../Features/Playlist_Page/Presentation/playlist_page.dart';
 import 'custom_card.dart';
 
 class CustomPageWithCards extends StatelessWidget {

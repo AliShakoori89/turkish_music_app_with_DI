@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../../Core/Utils/widgets/custom_indicator.dart';
-import '../../Core/Utils/widgets/song_card.dart';
-import '../Play_Song_Page/Data/song_model.dart';
-import '../Play_Song_Page/play_song_page.dart';
-import '../Singer_Page/Data/models/album_model.dart';
-import 'Presentation/Bloc/play_list_bloc/bloc.dart';
-import 'Presentation/Bloc/play_list_bloc/event.dart';
-import 'Presentation/Bloc/play_list_bloc/state.dart';
+import '../../../Core/Utils/widgets/custom_indicator.dart';
+import '../../../Core/Utils/widgets/song_card.dart';
+import '../../Play_Song_Page/Data/song_model.dart';
+import '../../Play_Song_Page/Presentation/play_song_page.dart';
+import '../../Singer_Page/Data/models/album_model.dart';
+import 'Bloc/play_list_bloc/bloc.dart';
+import 'Bloc/play_list_bloc/event.dart';
+import 'Bloc/play_list_bloc/state.dart';
 
 class PlaylistPage extends StatefulWidget {
   static String routeName = "PlaylistPage";
