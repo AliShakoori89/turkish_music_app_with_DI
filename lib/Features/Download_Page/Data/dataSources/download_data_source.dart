@@ -7,7 +7,9 @@ import 'package:path_provider/path_provider.dart';
 class DownloadDataSource {
   final Dio dio;
 
-  DownloadDataSource({Dio? dio}) : dio = dio ?? Dio();
+  DownloadDataSource({
+    required this.dio,
+  });
 
   Future<void> downloadFile({
     required String songFile,

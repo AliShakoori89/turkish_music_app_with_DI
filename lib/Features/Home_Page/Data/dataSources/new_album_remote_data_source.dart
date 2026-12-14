@@ -1,9 +1,6 @@
 ﻿import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:ritim/Core/Const/base_url.dart';
-
 import '../new_album_model.dart';
 
 abstract class NewAlbumRemoteDataSource {
@@ -15,20 +12,10 @@ class NewAlbumRemoteDataSourceImpl implements NewAlbumRemoteDataSource {
   final String? _apiKey;
 
   NewAlbumRemoteDataSourceImpl({
-    Dio? dio,
+    required Dio dio,
     String? apiKey,
-  })  : _dio = dio ?? _createDio(),
+  })  : _dio = dio,
         _apiKey = apiKey ?? dotenv.env['MAP_APIKEY'];
-
-  static Dio _createDio() {
-    return Dio(
-      BaseOptions(
-        baseUrl: BaseUrl.baseURL,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-      ),
-    );
-  }
 
   @override
   Future<List<NewAlbumDataModel>> getNewAlbum() async {

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ritim/Features/Download_Page/Data/dataSources/download_data_source.dart';
@@ -5,6 +6,8 @@ import 'package:ritim/Features/Download_Page/Data/dataSources/download_notificat
 import 'package:ritim/Features/Download_Page/Data/repositories/download_repository_impl.dart';
 
 class FakeDownloadDataSource extends DownloadDataSource {
+  FakeDownloadDataSource() : super(dio: Dio());
+
   bool shouldThrow = false;
   int callCount = 0;
 

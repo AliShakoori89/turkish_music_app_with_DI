@@ -1,9 +1,7 @@
 import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:ritim/Core/Const/base_url.dart';
 import 'package:ritim/Features/Category_Songs_Page/Data/category_model.dart';
 
 class CategoryRemoteDataSource {
@@ -12,22 +10,12 @@ class CategoryRemoteDataSource {
   final Future<String?> Function() _getAccessToken;
 
   CategoryRemoteDataSource({
-    Dio? dio,
+    required Dio dio,
     String? apiKey,
     Future<String?> Function()? getAccessToken,
-  })  : _dio = dio ?? _createDio(),
+  })  : _dio = dio,
         _apiKey = apiKey ?? dotenv.env['MAP_APIKEY'],
         _getAccessToken = getAccessToken ?? _readAccessToken;
-
-  static Dio _createDio() {
-    return Dio(
-      BaseOptions(
-        baseUrl: BaseUrl.baseURL,
-        connectTimeout: const Duration(seconds: 15),
-        receiveTimeout: const Duration(seconds: 15),
-      ),
-    );
-  }
 
   static Future<String?> _readAccessToken() async {
     final prefs = await SharedPreferences.getInstance();

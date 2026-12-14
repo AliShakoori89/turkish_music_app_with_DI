@@ -1,13 +1,23 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ritim/Features/Playlist_Page/Data/dataSources/playlist_remote_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ritim/Features/Playlist_Page/Data/repositories/play_list_repository_impl.dart';
 
 void main() {
   late PlayListRepositoryImpl repository;
 
+  PlayListRepositoryImpl createRepository() {
+    return PlayListRepositoryImpl(
+      dataSource: PlaylistRemoteDataSource(
+        dio: Dio(),
+      ),
+    );
+  }
+
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    repository = PlayListRepositoryImpl();
+    repository = createRepository();
   });
 
   group('addMusicIDToList', () {
@@ -24,7 +34,7 @@ void main() {
         'playlistIDs': ['1', '2'],
       });
 
-      repository = PlayListRepositoryImpl();
+      repository = createRepository();
 
       await repository.addMusicIDToList(3);
 
@@ -51,7 +61,7 @@ void main() {
         'playlistIDs': ['1', '2', '3'],
       });
 
-      repository = PlayListRepositoryImpl();
+      repository = createRepository();
 
       await repository.removeMusicIDFromList(2);
 
@@ -65,7 +75,7 @@ void main() {
         'playlistIDs': ['1', '2'],
       });
 
-      repository = PlayListRepositoryImpl();
+      repository = createRepository();
 
       await repository.removeMusicIDFromList(5);
 
@@ -89,7 +99,7 @@ void main() {
         'playlistIDs': ['10', '20'],
       });
 
-      repository = PlayListRepositoryImpl();
+      repository = createRepository();
 
       expect(await repository.isMusicInPlaylist(10), isTrue);
     });
@@ -99,7 +109,7 @@ void main() {
         'playlistIDs': ['10', '20'],
       });
 
-      repository = PlayListRepositoryImpl();
+      repository = createRepository();
 
       expect(await repository.isMusicInPlaylist(30), isFalse);
     });
@@ -115,7 +125,7 @@ void main() {
         'accessToken': 'test-token',
       });
 
-      repository = PlayListRepositoryImpl();
+      repository = createRepository();
 
       expect(await repository.getAccessTokenValue(), 'test-token');
     });

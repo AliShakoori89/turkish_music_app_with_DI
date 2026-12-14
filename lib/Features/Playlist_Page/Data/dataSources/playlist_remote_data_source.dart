@@ -1,10 +1,7 @@
 ﻿import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'package:ritim/Core/Const/base_url.dart';
 import 'package:ritim/Features/Playlist_Page/Data/playlist_song_model.dart';
 
 class PlaylistRemoteDataSource {
@@ -12,15 +9,9 @@ class PlaylistRemoteDataSource {
 
   List<String> playlistIDs = [];
 
-  PlaylistRemoteDataSource({Dio? dio})
-      : _dio = dio ??
-            Dio(
-              BaseOptions(
-                baseUrl: BaseUrl.baseURL,
-                connectTimeout: const Duration(seconds: 10),
-                receiveTimeout: const Duration(seconds: 10),
-              ),
-            );
+  PlaylistRemoteDataSource({
+    required Dio dio,
+  }) : _dio = dio;
 
   Future<bool> addToPlayList(int musicID) async {
     try {

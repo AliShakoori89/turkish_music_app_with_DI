@@ -47,7 +47,7 @@ class FakeHttpClientAdapter implements HttpClientAdapter {
 }
 
 void main() {
-  Dio? dio;
+  late Dio dio;
   late FakeHttpClientAdapter adapter;
   late NewSongRemoteDataSourceImpl dataSource;
 
@@ -64,7 +64,7 @@ void main() {
       throwNetworkError: throwNetworkError,
     );
 
-    dio!.httpClientAdapter = adapter;
+    dio.httpClientAdapter = adapter;
 
     dataSource = NewSongRemoteDataSourceImpl(
       dio: dio,
@@ -73,8 +73,7 @@ void main() {
   }
 
   tearDown(() {
-    dio?.close(force: true);
-    dio = null;
+    dio.close(force: true);
   });
 
   group('NewSongRemoteDataSourceImpl', () {

@@ -1,9 +1,6 @@
 import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:ritim/Core/Const/base_url.dart';
-
 import '../models/new_song_model.dart';
 
 abstract class NewSongRemoteDataSource {
@@ -15,20 +12,10 @@ class NewSongRemoteDataSourceImpl implements NewSongRemoteDataSource {
   final String? _apiKey;
 
   NewSongRemoteDataSourceImpl({
-    Dio? dio,
+    required Dio dio,
     String? apiKey,
-  })  : _dio = dio ?? _createDio(),
+  })  : _dio = dio,
         _apiKey = apiKey ?? dotenv.env['MAP_APIKEY'];
-
-  static Dio _createDio() {
-    return Dio(
-      BaseOptions(
-        baseUrl: BaseUrl.baseURL,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-      ),
-    );
-  }
 
   @override
   Future<List<NewSongDataModel>> getNewSongs() async {

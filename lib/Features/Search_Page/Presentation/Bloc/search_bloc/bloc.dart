@@ -5,7 +5,7 @@ import '../../../Domain/Repositories/search_repository.dart';
 import 'event.dart';
 
 class SearchWordBloc extends Bloc<SearchWordEvent, SearchWordState> {
-  SearchRepository searchRepository = SearchRepository();
+  final SearchRepository searchRepository;
 
   SearchWordBloc(this.searchRepository) : super(SearchWordState.initial()) {
     on<SearchEspecialWordEvent>(_mapSearchEspecialWordEventToState);

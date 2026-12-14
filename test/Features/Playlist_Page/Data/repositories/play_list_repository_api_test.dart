@@ -2,6 +2,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ritim/Features/Playlist_Page/Data/dataSources/playlist_remote_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ritim/Core/Const/base_url.dart';
@@ -68,7 +69,9 @@ void main() {
     );
 
     dio.httpClientAdapter = adapter;
-    repository = PlayListRepositoryImpl(dio: dio);
+    repository = PlayListRepositoryImpl(
+      dataSource: PlaylistRemoteDataSource(dio: dio),
+    );
   }
 
   setUp(() async {

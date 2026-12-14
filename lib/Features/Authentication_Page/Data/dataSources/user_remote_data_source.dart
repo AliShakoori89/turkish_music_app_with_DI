@@ -1,9 +1,7 @@
 import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:ritim/Core/Const/base_url.dart';
 import 'package:ritim/Features/Authentication_Page/Data/models/register_model.dart';
 import 'package:ritim/Features/Authentication_Page/Data/models/user_exist_model.dart';
 import 'package:ritim/Features/Authentication_Page/Data/models/user_model.dart';
@@ -13,20 +11,10 @@ class UserRemoteDataSource {
   final String? _apiKey;
 
   UserRemoteDataSource({
-    Dio? dio,
+    required Dio dio,
     String? apiKey,
-  })  : _dio = dio ?? _createDio(),
+  })  : _dio = dio,
         _apiKey = apiKey ?? dotenv.env['MAP_APIKEY'];
-
-  static Dio _createDio() {
-    return Dio(
-      BaseOptions(
-        baseUrl: BaseUrl.baseURL,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
-      ),
-    );
-  }
 
   dynamic _parseResponseData(dynamic responseData) {
     return responseData is String ? jsonDecode(responseData) : responseData;

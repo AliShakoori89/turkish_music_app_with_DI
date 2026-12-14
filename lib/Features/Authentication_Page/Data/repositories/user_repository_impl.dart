@@ -15,9 +15,9 @@ class UserRepositoryImpl implements UserRepository {
   final Future<SharedPreferences> Function() _getPreferences;
 
   UserRepositoryImpl({
-    UserRemoteDataSource? remoteDataSource,
+  required UserRemoteDataSource remoteDataSource,
     Future<SharedPreferences> Function()? preferencesProvider,
-  })  : _remoteDataSource = remoteDataSource ?? UserRemoteDataSource(),
+  })  : _remoteDataSource = remoteDataSource,
         _getPreferences = preferencesProvider ?? SharedPreferences.getInstance;
 
   @override
