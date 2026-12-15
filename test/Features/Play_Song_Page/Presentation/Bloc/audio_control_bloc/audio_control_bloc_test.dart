@@ -16,6 +16,7 @@ import 'package:ritim/Features/Play_Song_Page/Domain/entities/mini_player_entity
 import 'package:ritim/Features/Play_Song_Page/Data/dataSources/mini_player_local_data_source.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/repositories/mini_player_repository_impl.dart';
 import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/useCases/save_mini_player.dart';
 
 class FakeAudioHandler extends BaseAudioHandler implements MyAudioHandler {
 
@@ -155,7 +156,7 @@ void main() {
       audioHandler: audioHandler,
       saveRecentlyPlayedSong:
           SaveRecentlyPlayedSong(recentlyPlayedRepository),
-      miniPlayerRepo: miniPlayerRepository,
+      saveMiniPlayer: SaveMiniPlayer(miniPlayerRepository),
       saveCurrentSong: SaveCurrentSong(currentSongRepository),
     );
   });

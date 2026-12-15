@@ -89,6 +89,7 @@ import '../../Features/Play_Song_Page/Presentation/Bloc/song_control_bloc/audio_
 import '../../Features/Play_Song_Page/Data/dataSources/mini_player_local_data_source.dart';
 import '../../Features/Play_Song_Page/Data/repositories/mini_player_repository_impl.dart';
 import '../../Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
+import '../../Features/Play_Song_Page/Domain/useCases/save_mini_player.dart';
 
 // Playlist
 import '../../Features/Playlist_Page/Data/dataSources/playlist_remote_data_source.dart';
@@ -340,6 +341,10 @@ void configureDependencies({
         () => MiniPlayerRepositoryImpl(
       getIt<MiniPlayerLocalDataSource>(),
     ),
+  );
+
+  getIt.registerLazySingleton<SaveMiniPlayer>(
+        () => SaveMiniPlayer(getIt<MiniPlayerRepository>()),
   );
 
   // Playlist
@@ -634,7 +639,7 @@ void configureDependencies({
         () => AudioControlBloc(
       audioHandler: getIt<MyAudioHandler>(),
       saveRecentlyPlayedSong: getIt<SaveRecentlyPlayedSong>(),
-      miniPlayerRepo: getIt<MiniPlayerRepository>(),
+      saveMiniPlayer: getIt<SaveMiniPlayer>(),
       saveCurrentSong: getIt<SaveCurrentSong>(),
     ),
   );

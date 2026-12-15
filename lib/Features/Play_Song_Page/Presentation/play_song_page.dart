@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_pixels/image_pixels.dart';
-import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
 import '../../../Core/DI/injection.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../data/data_base/models/save_song_model.dart';
+import '../Domain/useCases/save_mini_player.dart';
 import 'Bloc/play_button_state_bloc/bloc.dart';
 import 'Bloc/play_button_state_bloc/event.dart';
 import 'Bloc/song_control_bloc/audio_control_bloc.dart';
@@ -29,8 +29,7 @@ class PlaySongPage extends StatefulWidget {
 class PlaySongPageState extends State<PlaySongPage>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   int currentSongIndex = 0;
-  final MiniPlayerRepository miniPlayerRepo =
-  getIt<MiniPlayerRepository>();
+  final SaveMiniPlayer saveMiniPlayer = getIt<SaveMiniPlayer>();
 
   late final AnimationController _controller = AnimationController(
       duration: const Duration(milliseconds: 200), vsync: this, value: 1.0);
@@ -87,7 +86,7 @@ class PlaySongPageState extends State<PlaySongPage>
         translation: translation,
       );
 
-      miniPlayerRepo.saveToMiniPlayer(song);
+      saveMiniPlayer(song);
       BlocProvider.of<PlaylistBloc>(context)
           .add(SearchSongIDEvent(songID: songID));
 

@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../Core/Utils/helpers/audio_handler.dart';
 import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
-import '../../../Domain/repositories/mini_player_repository.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/entities/recently_played_song_entity.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
 import '../play_button_state_bloc/bloc.dart';
@@ -15,6 +14,7 @@ import 'package:ritim/Features/Recently_Played_List_Page/Domain/useCases/save_re
 import '../../../Domain/entities/current_song_entity.dart';
 import '../../../Domain/useCases/save_current_song.dart';
 import '../../../Domain/entities/mini_player_entity.dart';
+import '../../../Domain/useCases/save_mini_player.dart';
 
 part 'audio_control_event.dart';
 part 'audio_control_state.dart';
@@ -29,7 +29,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   double currentSongIndex = 0;
 
   final SaveRecentlyPlayedSong saveRecentlyPlayedSong;
-  final MiniPlayerRepository miniPlayerRepo;
+  final SaveMiniPlayer saveMiniPlayer;
   final MyAudioHandler audioHandler;
 
   SongDataModel? _currentSelectedSong;
@@ -44,7 +44,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   AudioControlBloc({
     required this.audioHandler,
     required this.saveRecentlyPlayedSong,
-    required this.miniPlayerRepo,
+    required this.saveMiniPlayer,
     required this.saveCurrentSong,
   }) : super(AudioControlInitial()) {
 
@@ -275,7 +275,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
       );
 
 
-      await miniPlayerRepo.saveToMiniPlayer(
+      await saveMiniPlayer(
         MiniPlayerEntity(
           songID: selectedSong.id,
           songName: selectedSong.name,
