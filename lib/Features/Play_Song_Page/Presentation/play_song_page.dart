@@ -6,7 +6,6 @@ import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_re
 import '../../../Core/DI/injection.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 import '../../../data/data_base/models/save_song_model.dart';
 import 'Bloc/play_button_state_bloc/bloc.dart';
 import 'Bloc/play_button_state_bloc/event.dart';
@@ -44,17 +43,17 @@ class PlaySongPageState extends State<PlaySongPage>
       final Map<String, dynamic> data =
           GoRouterState.of(context).extra as Map<String, dynamic>;
       SongDataModel songDataModel = data['songDataModel'];
-      List<AlbumDataMusicModel> albumSongList =
-          data['albumSongList'] as List<AlbumDataMusicModel>;
+      List<MiniPlayerSongEntity> albumSongList =
+          data['albumSongList'] as List<MiniPlayerSongEntity>;
 
       final audioBloc = BlocProvider.of<AudioControlBloc>(context);
 
       if (widget.isMiniPlaying == false) {
-        // بررسی: اگر آهنگ فعلی همین آهنگه، پخش رو دوباره شروع نکن
+        // Ø¨Ø±Ø±Ø³ÛŒ: Ø§Ú¯Ø± Ø¢Ù‡Ù†Ú¯ ÙØ¹Ù„ÛŒ Ù‡Ù…ÛŒÙ† Ø¢Ù‡Ù†Ú¯Ù‡ØŒ Ù¾Ø®Ø´ Ø±Ùˆ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø´Ø±ÙˆØ¹ Ù†Ú©Ù†
         if (audioBloc.state is! AudioPlayedState ||
             (audioBloc.state as AudioPlayedState).songModel.id !=
                 songDataModel.id) {
-          // فقط وقتی آهنگ متفاوتی انتخاب شده باشه:
+          // ÙÙ‚Ø· ÙˆÙ‚ØªÛŒ Ø¢Ù‡Ù†Ú¯ Ù…ØªÙØ§ÙˆØªÛŒ Ø§Ù†ØªØ®Ø§Ø¨ Ø´Ø¯Ù‡ Ø¨Ø§Ø´Ù‡:
           audioBloc.add(PlaySongEvent(
             currentSong: songDataModel,
             currentAlbum: albumSongList,
@@ -70,8 +69,8 @@ class PlaySongPageState extends State<PlaySongPage>
       int categoryID = data["categoryID"] as int;
       int albumID = data['albumID'] as int;
       String translation = data['translation'] as String;
-      List<AlbumDataMusicModel> songList =
-          data['albumSongList'] as List<AlbumDataMusicModel>;
+      List<MiniPlayerSongEntity> songList =
+          data['albumSongList'] as List<MiniPlayerSongEntity>;
 
 
       final MiniPlayerEntity song = MiniPlayerEntity(
@@ -84,35 +83,9 @@ class PlaySongPageState extends State<PlaySongPage>
         second: songDataModel.second,
         categoryID: categoryID,
         albumID: albumID,
-        songList: songList.map(
-              (item) => MiniPlayerSongEntity(
-            id: item.id,
-            name: item.name,
-            imageSource: item.imageSource,
-            fileSource: item.fileSource,
-            minute: item.minute,
-            second: item.second,
-            singerName: item.singerName,
-            albumId: item.albumId,
-            album: item.album,
-            translation: item.translation,
-            categories: item.categories
-                ?.map(
-                  (category) => MiniPlayerCategoryEntity(
-                id: category.id,
-                imageSource: category.imageSource,
-                title: category.title,
-                musics: category.musics,
-                creationDate: category.creationDate,
-              ),
-            )
-                .toList(),
-          ),
-        ).toList(),
+        songList: songList,
         translation: translation,
       );
-
-      miniPlayerRepo.saveToMiniPlayer(song);
 
       miniPlayerRepo.saveToMiniPlayer(song);
       BlocProvider.of<PlaylistBloc>(context)
@@ -138,8 +111,8 @@ class PlaySongPageState extends State<PlaySongPage>
 
     String songName = data['songName'] as String;
     int albumID = data['albumID'] as int;
-    List<AlbumDataMusicModel> albumSongList =
-        data['albumSongList'] as List<AlbumDataMusicModel>;
+    List<MiniPlayerSongEntity> albumSongList =
+        data['albumSongList'] as List<MiniPlayerSongEntity>;
     String songImage = data['songImage'] as String;
     String pageName = data["pageName"] as String;
     int categoryID = data["categoryID"] as int;

@@ -1,8 +1,8 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shaky_animated_listview/widgets/animated_listview.dart';
 
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import '../../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 
 import '../../../../Core/Utils/widgets/song_card.dart';
 import '../../../Play_Song_Page/Data/song_model.dart';
@@ -73,7 +73,7 @@ class RecentlySongs extends StatelessWidget {
               );
 
               final albumSongList = state.allRecentlySongs.map((song) {
-                return AlbumDataMusicModel(
+                return MiniPlayerSongEntity(
                   id: song.id,
                   name: song.name,
                   imageSource: song.imageSource,

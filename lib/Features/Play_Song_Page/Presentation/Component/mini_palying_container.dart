@@ -12,7 +12,6 @@ import '../play_song_page.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
 import '../Bloc/song_control_bloc/audio_control_bloc.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 import '../../Domain/entities/mini_player_entity.dart';
 
 class MiniPlayingContainer extends StatefulWidget {
@@ -48,39 +47,6 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
     _appearanceController.dispose();
     super.dispose();
   }
-
-
-  List<AlbumDataMusicModel> _mapToAlbumMusicModels(
-      List<MiniPlayerSongEntity> songs,
-      ) {
-    return songs.map((song) {
-      return AlbumDataMusicModel(
-        id: song.id,
-        name: song.name,
-        imageSource: song.imageSource,
-        fileSource: song.fileSource,
-        minute: song.minute,
-        second: song.second,
-        singerName: song.singerName,
-        albumId: song.albumId,
-        album: song.album,
-        translation: song.translation,
-        categories: song.categories
-            ?.map(
-              (category) => AlbumDataCategoriesModel(
-            id: category.id,
-            imageSource: category.imageSource,
-            title: category.title,
-            musics: category.musics,
-            creationDate: category.creationDate,
-          ),
-        )
-            .toList(),
-      );
-    }).toList();
-  }
-
-
   void _navigateToPlayer(BuildContext context) {
     BlocProvider.of<AudioControlBloc>(context).add(ResumeSongEvent());
     BlocProvider.of<PlayButtonStateBloc>(context)
@@ -100,8 +66,8 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
         translation: currentSong.song!.translation);
 
     final albumSongList = currentSong.song!.songList == null
-        ? <AlbumDataMusicModel>[]
-        : _mapToAlbumMusicModels(currentSong.song!.songList!);
+        ? <MiniPlayerSongEntity>[]
+        : currentSong.song!.songList!;
 
     context.push(
       '/${PlaySongPage.routeName}',
@@ -171,7 +137,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                       ),
                       child: Stack(
                         children: [
-                          // نوار پیشرفت باریک در لبه بالایی
+                          // Ù†ÙˆØ§Ø± Ù¾ÛŒØ´Ø±ÙØª Ø¨Ø§Ø±ÛŒÚ© Ø¯Ø± Ù„Ø¨Ù‡ Ø¨Ø§Ù„Ø§ÛŒÛŒ
                           Positioned(
                             top: 0,
                             left: 0,
@@ -184,7 +150,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                               child: FractionallySizedBox(
                                 alignment: Alignment.centerLeft,
                                 widthFactor:
-                                    1, // این باید به استریم موزیک وصل شود
+                                    1, // Ø§ÛŒÙ† Ø¨Ø§ÛŒØ¯ Ø¨Ù‡ Ø§Ø³ØªØ±ÛŒÙ… Ù…ÙˆØ²ÛŒÚ© ÙˆØµÙ„ Ø´ÙˆØ¯
                                 child: Container(
                                   decoration: const BoxDecoration(
                                     color: Color(0xff05020a),
@@ -202,7 +168,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                           ),
                           Row(
                             children: [
-                              // کاور آهنگ و اطلاعات
+                              // Ú©Ø§ÙˆØ± Ø¢Ù‡Ù†Ú¯ Ùˆ Ø§Ø·Ù„Ø§Ø¹Ø§Øª
                               Expanded(
                                 child: SingerNameTrackNameImage(
                                   songName: currentSong.song!.songName ?? "",
@@ -213,7 +179,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                                   align: MainAxisAlignment.start,
                                 ),
                               ),
-                              // دکمه‌های کنترلی
+                              // Ø¯Ú©Ù…Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„ÛŒ
                               Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -227,7 +193,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                                         context.read<AudioControlBloc>().add(
                                               PlayPreviousSongEvent(
                                                 currentAlbum:
-                                                _mapToAlbumMusicModels(currentSong.song!.songList!),
+                                                currentSong.song!.songList!,
                                                 singerName: currentSong.song!
                                                         .songsSingerName ??
                                                     "",
@@ -250,7 +216,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                                         context.read<AudioControlBloc>().add(
                                               PlayNextSongEvent(
                                                 currentAlbum:
-                                                _mapToAlbumMusicModels(currentSong.song!.songList!),
+                                                currentSong.song!.songList!,
                                                 singerName: currentSong.song!
                                                         .songsSingerName ??
                                                     "",

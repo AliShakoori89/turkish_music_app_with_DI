@@ -6,14 +6,14 @@ import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import 'playing_page_album_song_list_shimmer.dart';
 import '../../../../Core/Utils/widgets/no_image.dart';
-import '../../../Singer_Page/Data/models/album_model.dart';
+import '../../Domain/entities/mini_player_entity.dart';
 import '../../Data/song_model.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
 import '../Bloc/song_control_bloc/audio_control_bloc.dart';
 
 class ContainerAllSongsList extends StatefulWidget {
-  final List<AlbumDataMusicModel> categoryAllSongs;
+  final List<MiniPlayerSongEntity> categoryAllSongs;
   final String songName;
   final String singerName;
   final int songID;
@@ -225,9 +225,9 @@ class _ContainerAllSongsListState extends State<ContainerAllSongsList>
   }
 
   List<Widget> _parseAndBuildTranslation(String rawText) {
-    // با فرض اینکه هر خط ترکی و فارسی پشت هم اومده و با فاصله جدا شده
+    // Ø¨Ø§ ÙØ±Ø¶ Ø§ÛŒÙ†Ú©Ù‡ Ù‡Ø± Ø®Ø· ØªØ±Ú©ÛŒ Ùˆ ÙØ§Ø±Ø³ÛŒ Ù¾Ø´Øª Ù‡Ù… Ø§ÙˆÙ…Ø¯Ù‡ Ùˆ Ø¨Ø§ ÙØ§ØµÙ„Ù‡ Ø¬Ø¯Ø§ Ø´Ø¯Ù‡
     final parts = rawText
-        .split(RegExp(r'(?<=[آ-ی]) (?=[A-Z])')); // جداسازی بین فارسی و ترکی
+        .split(RegExp(r'(?<=[Ø¢-ÛŒ]) (?=[A-Z])')); // Ø¬Ø¯Ø§Ø³Ø§Ø²ÛŒ Ø¨ÛŒÙ† ÙØ§Ø±Ø³ÛŒ Ùˆ ØªØ±Ú©ÛŒ
 
     List<Widget> widgets = [];
 

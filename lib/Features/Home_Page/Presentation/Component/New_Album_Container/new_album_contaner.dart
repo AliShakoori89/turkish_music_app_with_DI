@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shaky_animated_listview/widgets/animated_gridview.dart';
 import 'package:ritim/Core/Utils/widgets/title.dart';
 import 'package:ritim/Features/Home_Page/Presentation/Bloc/New_Album_Bloc/state.dart';
-import '../../../../Singer_Page/Data/models/album_model.dart';
+import '../../../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import '../../Bloc/New_Album_Bloc/bloc.dart';
 import '../../Bloc/New_Album_Bloc/event.dart';
 import '../New_Song_Container/new_music_shimmer_container.dart';
@@ -69,12 +69,12 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                           children: List.generate(newAlbum.length, (index) {
                             return GestureDetector(
                               onTap: () {
-                                final List<AlbumDataMusicModel> newAlbumMusics =
+                                final List<MiniPlayerSongEntity> newAlbumMusics =
                                     [];
 
                                 for (int i = 0; i < newAlbum.length; i++) {
-                                  AlbumDataMusicModel albumsMusic =
-                                      AlbumDataMusicModel(
+                                  MiniPlayerSongEntity albumsMusic =
+                                      MiniPlayerSongEntity(
                                           id: state
                                               .newAlbum[index].musics![i].id,
                                           name: state
@@ -195,14 +195,14 @@ class _NewAlbumContainerState extends State<NewAlbumContainer> {
                           children: List.generate(newAlbum.length, (index) {
                             return GestureDetector(
                               onTap: () {
-                                final List<AlbumDataMusicModel> newAlbumMusics =
+                                final List<MiniPlayerSongEntity> newAlbumMusics =
                                     [];
 
                                 for (int i = 0;
                                     i < state.newAlbum[index].musics!.length;
                                     i++) {
-                                  AlbumDataMusicModel albumsMusic =
-                                      AlbumDataMusicModel(
+                                  MiniPlayerSongEntity albumsMusic =
+                                      MiniPlayerSongEntity(
                                           id: state
                                               .newAlbum[index].musics![i].id,
                                           name: state

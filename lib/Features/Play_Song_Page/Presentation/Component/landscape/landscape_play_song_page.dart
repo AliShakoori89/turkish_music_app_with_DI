@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import '../../../Domain/entities/mini_player_entity.dart';
 import '../../../../../data/data_base/models/save_song_model.dart';
 import '../container_all_songs_list.dart';
 import '../download_button.dart';
@@ -46,7 +46,7 @@ class LandscapePlaySongPage extends StatelessWidget {
   final AnimationController controller;
   final int categoryID;
   final Orientation orientation;
-  final List<AlbumDataMusicModel> albumAllSongsList;
+  final List<MiniPlayerSongEntity> albumAllSongsList;
   final String translation;
 
   @override
@@ -57,7 +57,7 @@ class LandscapePlaySongPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: Row(
           children: [
-            // بخش سمت چپ: پلیر و تصویر چرخشی
+            // Ø¨Ø®Ø´ Ø³Ù…Øª Ú†Ù¾: Ù¾Ù„ÛŒØ± Ùˆ ØªØµÙˆÛŒØ± Ú†Ø±Ø®Ø´ÛŒ
             Expanded(
               flex: 5,
               child: Container(
@@ -78,13 +78,13 @@ class LandscapePlaySongPage extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 20),
-            // بخش سمت راست: اطلاعات آهنگ، کنترل‌ها و لیست
+            // Ø¨Ø®Ø´ Ø³Ù…Øª Ø±Ø§Ø³Øª: Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¢Ù‡Ù†Ú¯ØŒ Ú©Ù†ØªØ±Ù„â€ŒÙ‡Ø§ Ùˆ Ù„ÛŒØ³Øª
             Expanded(
               flex: 6,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // اطلاعات آهنگ و دکمه فیوریت
+                  // Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¢Ù‡Ù†Ú¯ Ùˆ Ø¯Ú©Ù…Ù‡ ÙÛŒÙˆØ±ÛŒØª
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -121,7 +121,7 @@ class LandscapePlaySongPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 15),
-                  // کنترل‌های پخش
+                  // Ú©Ù†ØªØ±Ù„â€ŒÙ‡Ø§ÛŒ Ù¾Ø®Ø´
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
@@ -154,7 +154,7 @@ class LandscapePlaySongPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 15),
-                  // لیست آهنگ‌ها (بخش باقی‌مانده)
+                  // Ù„ÛŒØ³Øª Ø¢Ù‡Ù†Ú¯â€ŒÙ‡Ø§ (Ø¨Ø®Ø´ Ø¨Ø§Ù‚ÛŒâ€ŒÙ…Ø§Ù†Ø¯Ù‡)
                   Expanded(
                     child: Container(
                       decoration: BoxDecoration(

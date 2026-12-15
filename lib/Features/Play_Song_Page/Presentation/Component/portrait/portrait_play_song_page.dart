@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import '../../../Domain/entities/mini_player_entity.dart';
 import '../../../../../data/data_base/models/save_song_model.dart';
 import '../container_all_songs_list.dart';
 import '../download_button.dart';
@@ -43,7 +43,7 @@ class PortraitPlaySongPage extends StatefulWidget {
   final int albumID;
   final AnimationController controller;
   final int categoryID;
-  final List<AlbumDataMusicModel> albumAllSongsList;
+  final List<MiniPlayerSongEntity> albumAllSongsList;
   final String translation;
   final String pageName;
 

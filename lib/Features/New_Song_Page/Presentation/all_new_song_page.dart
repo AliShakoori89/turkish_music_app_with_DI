@@ -6,7 +6,7 @@ import 'package:ritim/Core/Utils/widgets/dynamic_background.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
 import '../../Play_Song_Page/Presentation/play_song_page.dart';
-import '../../Singer_Page/Data/models/album_model.dart';
+import '../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import 'Bloc/new_song_bloc/bloc.dart';
 import 'Bloc/new_song_bloc/event.dart';
 import 'Bloc/new_song_bloc/state.dart';
@@ -130,10 +130,19 @@ class _AllNewSongsPageState extends State<AllNewSongsPage> {
                                     'albumID': songDataModel.albumId!,
                                     'pageName': "AllNewSongsPage",
                                     'albumSongList': state.allNewSong
-                                        .map((categoryMusic) =>
-                                            AlbumDataMusicModel
-                                                .fromNewSongEntity(
-                                                    categoryMusic))
+                                        .map(
+                                          (music) => MiniPlayerSongEntity(
+                                            id: music.id,
+                                            name: music.name,
+                                            imageSource: music.imageSource,
+                                            fileSource: music.fileSource,
+                                            minute: music.minute,
+                                            second: music.second,
+                                            singerName: music.singerName,
+                                            albumId: music.albumId,
+                                            translation: music.translation,
+                                          ),
+                                        )
                                         .toList(),
                                     'songDataModel': songDataModel,
                                     'translation':

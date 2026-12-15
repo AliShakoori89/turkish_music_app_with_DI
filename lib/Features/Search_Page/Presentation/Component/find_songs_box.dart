@@ -1,4 +1,4 @@
-﻿import 'dart:ui';
+import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../../Play_Song_Page/Data/song_model.dart';
 import '../../../Play_Song_Page/Presentation/play_song_page.dart';
-import '../../../Singer_Page/Data/models/album_model.dart';
+import '../../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import '../../../Song_Page/Domain/entities/song_entity.dart';
 import '../../../Song_Page/Presentation/Bloc/song_bloc/bloc.dart';
 import '../../../Song_Page/Presentation/Bloc/song_bloc/state.dart';
@@ -64,7 +64,7 @@ class FindSongsBox extends StatelessWidget {
                     'songImage': songDataModel.imageSource!,
                     'albumID': songDataModel.albumId!,
                     'pageName': "SearchPage",
-                    'albumSongList': <AlbumDataMusicModel>[],
+                    'albumSongList': <MiniPlayerSongEntity>[],
                     'songDataModel': songDataModel,
                     'categoryID': 0,
                     'translation': songDataModel.translation ?? '',
@@ -188,5 +188,3 @@ class _EmptyState extends StatelessWidget {
     );
   }
 }
-
-

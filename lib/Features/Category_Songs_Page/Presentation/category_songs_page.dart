@@ -7,7 +7,7 @@ import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
 import '../../Play_Song_Page/Presentation/play_song_page.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import '../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import 'package:ritim/Features/Category_Songs_Page/Data/category_model.dart';
 import 'package:ritim/Features/Category_Songs_Page/Presentation/Bloc/category_item_bloc/bloc.dart';
 import 'package:ritim/Features/Category_Songs_Page/Presentation/Bloc/category_item_bloc/event.dart';
@@ -138,10 +138,30 @@ class _CategorySongPageState extends State<CategorySongPage> {
                                     'albumID': songDataModel.albumId ?? 0,
                                     'pageName': "CategorySongPage",
                                     'albumSongList': state.category.musics!
-                                        .map((categoryMusic) =>
-                                            AlbumDataMusicModel
-                                                .fromCategoryMusicModel(
-                                                    categoryMusic))
+                                        .map(
+                                          (music) => MiniPlayerSongEntity(
+                                        id: music.id,
+                                        name: music.name,
+                                        imageSource: music.imageSource,
+                                        fileSource: music.fileSource,
+                                        minute: music.minute,
+                                        second: music.second,
+                                        singerName: music.singerName,
+                                        categories: music.categories
+                                            ?.map(
+                                              (category) => MiniPlayerCategoryEntity(
+                                            id: category.id,
+                                            imageSource: category.imageSource,
+                                            title: category.title,
+                                            creationDate: category.creationDate,
+                                          ),
+                                        )
+                                            .toList(),
+                                        albumId: music.albumId,
+                                        album: music.album?.name,
+                                        translation: music.translation,
+                                      ),
+                                    )
                                         .toList(),
                                     'songDataModel': songDataModel,
                                     'categoryID': widget.categoryID,

@@ -7,7 +7,6 @@ import '../../../../../Core/Utils/helpers/audio_handler.dart';
 import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../Domain/repositories/mini_player_repository.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/entities/recently_played_song_entity.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
 import '../play_button_state_bloc/bloc.dart';
@@ -25,7 +24,7 @@ enum SongControlStatus { play, pause }
 class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   List<MediaItem> queue = [];
 
-  List<AlbumDataMusicModel>? _currentAlbum;
+  List<MiniPlayerSongEntity>? _currentAlbum;
   final SaveCurrentSong saveCurrentSong;
   double currentSongIndex = 0;
 
@@ -60,11 +59,11 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
 
       try {
         if (playbackState.repeatMode == AudioServiceRepeatMode.one) {
-          // تکرار همان آهنگ از ابتدا
+          // ØªÚ©Ø±Ø§Ø± Ù‡Ù…Ø§Ù† Ø¢Ù‡Ù†Ú¯ Ø§Ø² Ø§Ø¨ØªØ¯Ø§
           await audioHandler.seek(Duration.zero);
           unawaited(audioHandler.play());
         } else {
-          // پخش آهنگ بعدی
+          // Ù¾Ø®Ø´ Ø¢Ù‡Ù†Ú¯ Ø¨Ø¹Ø¯ÛŒ
           add(SongCompletedEvent());
         }
       } catch (e) {
@@ -101,7 +100,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
 
     on<RepeatSongEvent>((event, emit) async {
       await audioHandler
-          .setRepeatMode(AudioServiceRepeatMode.one); // Ø­Ø§Ù„Øª ØªÚ©Ø±Ø§Ø± ÛŒÚ© Ø¢Ù‡Ù†Ú¯
+          .setRepeatMode(AudioServiceRepeatMode.one); // Ã˜Â­Ã˜Â§Ã™â€žÃ˜Âª Ã˜ÂªÃšÂ©Ã˜Â±Ã˜Â§Ã˜Â± Ã›Å’ÃšÂ© Ã˜Â¢Ã™â€¡Ã™â€ ÃšÂ¯
     });
 
     on<ResumeSongEvent>((event, emit) async {
@@ -163,11 +162,11 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
           _getCurrentSongIndex(_currentAlbum!, _currentSelectedSong!);
       if (currentIndex! < _currentAlbum!.length - 1) {
         final nextSong = _currentAlbum![currentIndex + 1];
-        _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
+        _currentSelectedSong = _mapMiniPlayerSongEntityToSongDataModel(nextSong);
       } else {
         currentIndex = 0;
         final nextSong = _currentAlbum![currentIndex];
-        _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
+        _currentSelectedSong = _mapMiniPlayerSongEntityToSongDataModel(nextSong);
       }
 
       await _playCurrentSong(emit);
@@ -186,11 +185,11 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
           _getCurrentSongIndex(_currentAlbum!, _currentSelectedSong!);
       if (currentIndex! > 0) {
         final nextSong = _currentAlbum![currentIndex - 1];
-        _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
+        _currentSelectedSong = _mapMiniPlayerSongEntityToSongDataModel(nextSong);
       } else {
         currentIndex = _currentAlbum!.length - 1;
         final nextSong = _currentAlbum![currentIndex];
-        _currentSelectedSong = _mapAlbumDataMusicModelToSongDataModel(nextSong);
+        _currentSelectedSong = _mapMiniPlayerSongEntityToSongDataModel(nextSong);
       }
 
       await _playCurrentSong(emit);
@@ -211,11 +210,11 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     if (selectedSong == null) return;
 
     if (album == null || album.isEmpty) {
-      throw StateError('لیست آهنگ‌ها خالی است.');
+      throw StateError('Ù„ÛŒØ³Øª Ø¢Ù‡Ù†Ú¯â€ŒÙ‡Ø§ Ø®Ø§Ù„ÛŒ Ø§Ø³Øª.');
     }
 
     if (selectedSong.id == null) {
-      throw StateError('شناسه آهنگ انتخاب‌شده معتبر نیست.');
+      throw StateError('Ø´Ù†Ø§Ø³Ù‡ Ø¢Ù‡Ù†Ú¯ Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.');
     }
 
     final nowIndex = album.indexWhere(
@@ -223,7 +222,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     );
 
     if (nowIndex < 0) {
-      throw StateError('آهنگ انتخاب‌شده در صف وجود ندارد.');
+      throw StateError('Ø¢Ù‡Ù†Ú¯ Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ Ø¯Ø± ØµÙ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯.');
     }
 
     try {
@@ -246,11 +245,11 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
 
       final mediaItemToPlay = mediaQueue[nowIndex];
 
-      // همیشه صف Handler را به‌روز می‌کنیم.
+      // Ù‡Ù…ÛŒØ´Ù‡ ØµÙ Handler Ø±Ø§ Ø¨Ù‡â€ŒØ±ÙˆØ² Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ….
       await audioHandler.setQueue(mediaQueue, nowIndex);
       queue = mediaQueue;
 
-      // فقط در صورت تغییر آهنگ یا آدرس فایل، آهنگ را بارگذاری می‌کنیم.
+      // ÙÙ‚Ø· Ø¯Ø± ØµÙˆØ±Øª ØªØºÛŒÛŒØ± Ø¢Ù‡Ù†Ú¯ ÛŒØ§ Ø¢Ø¯Ø±Ø³ ÙØ§ÛŒÙ„ØŒ Ø¢Ù‡Ù†Ú¯ Ø±Ø§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ….
       final shouldLoadSong =
           _currentMediaItem?.id != mediaItemToPlay.id ||
               _currentMediaItem?.extras?['url'] !=
@@ -287,33 +286,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
           second: selectedSong.second,
           categoryID: 0,
           albumID: selectedSong.albumId,
-          songList: album
-              .map(
-                (song) => MiniPlayerSongEntity(
-              id: song.id,
-              name: song.name,
-              imageSource: song.imageSource,
-              fileSource: song.fileSource,
-              minute: song.minute,
-              second: song.second,
-              singerName: song.singerName,
-              albumId: song.albumId,
-              album: song.album,
-              translation: song.translation,
-              categories: song.categories
-                  ?.map(
-                    (category) => MiniPlayerCategoryEntity(
-                  id: category.id,
-                  imageSource: category.imageSource,
-                  title: category.title,
-                  musics: category.musics,
-                  creationDate: category.creationDate,
-                ),
-              )
-                  .toList(),
-            ),
-          )
-              .toList(),
+          songList: album,
           translation: selectedSong.translation,
         ),
       );
@@ -328,8 +301,8 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     }
   }
 
-  SongDataModel _mapAlbumDataMusicModelToSongDataModel(
-      AlbumDataMusicModel song) {
+  SongDataModel _mapMiniPlayerSongEntityToSongDataModel(
+      MiniPlayerSongEntity song) {
     return SongDataModel(
       id: song.id,
       name: song.name,
@@ -343,7 +316,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   }
 
   int? _getCurrentSongIndex(
-      List<AlbumDataMusicModel> songs, SongDataModel song) {
+      List<MiniPlayerSongEntity> songs, SongDataModel song) {
     for (int i = 0; i < songs.length; i++) {
       if (songs[i].name == song.name) {
         return i;
@@ -371,7 +344,7 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
   }
 
   int? getCurrentSongIndex(
-    List<AlbumDataMusicModel> songs,
+    List<MiniPlayerSongEntity> songs,
     SongDataModel song,
   ) {
     for (int i = 0; i < songs.length; i++) {
@@ -382,5 +355,3 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     return null;
   }
 }
-
-

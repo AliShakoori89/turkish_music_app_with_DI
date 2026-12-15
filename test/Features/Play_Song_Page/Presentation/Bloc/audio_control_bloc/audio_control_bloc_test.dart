@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +12,7 @@ import 'package:ritim/Features/Recently_Played_List_Page/Domain/entities/recentl
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/repositories/recently_play_song_repository.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/useCases/save_recently_played_song.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/dataSources/mini_player_local_data_source.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/repositories/mini_player_repository_impl.dart';
 import 'package:ritim/Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
@@ -127,7 +127,7 @@ void main() {
     translation: '',
   );
 
-  final albumTrack = AlbumDataMusicModel(
+  final albumTrack = MiniPlayerSongEntity(
     id: 1,
     name: 'Test Song',
     imageSource: 'https://example.com/image.jpg',
@@ -297,7 +297,7 @@ void main() {
       translation: '',
     );
 
-    final secondAlbumTrack = AlbumDataMusicModel(
+    final secondAlbumTrack = MiniPlayerSongEntity(
       id: 2,
       name: 'Second Song',
       imageSource: 'https://example.com/image2.jpg',
@@ -361,7 +361,7 @@ void main() {
       translation: '',
     );
 
-    final secondAlbumTrack = AlbumDataMusicModel(
+    final secondAlbumTrack = MiniPlayerSongEntity(
       id: 2,
       name: 'Second Song',
       imageSource: 'https://example.com/image2.jpg',
@@ -424,7 +424,7 @@ void main() {
       translation: '',
     );
 
-    final secondAlbumTrack = AlbumDataMusicModel(
+    final secondAlbumTrack = MiniPlayerSongEntity(
       id: 2,
       name: 'Second Song',
       imageSource: 'https://example.com/image2.jpg',

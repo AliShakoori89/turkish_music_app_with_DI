@@ -13,7 +13,7 @@ import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/eve
 import 'package:ritim/Features/New_Song_Page/Presentation/Bloc/new_song_bloc/state.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
 import '../../../../Play_Song_Page/Presentation/play_song_page.dart';
-import '../../../../Singer_Page/Data/models/album_model.dart';
+import '../../../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 
 class NewSong extends StatefulWidget {
   const NewSong({super.key});
@@ -107,9 +107,19 @@ class _NewSongState extends State<NewSong> {
                             'albumID': songDataModel.albumId!,
                             'pageName': "NewSong",
                             'albumSongList': state.newSong
-                                .map((categoryMusic) =>
-                                    AlbumDataMusicModel.fromNewSongEntity(
-                                        categoryMusic))
+                                .map(
+                                  (music) => MiniPlayerSongEntity(
+                                    id: music.id,
+                                    name: music.name,
+                                    imageSource: music.imageSource,
+                                    fileSource: music.fileSource,
+                                    minute: music.minute,
+                                    second: music.second,
+                                    singerName: music.singerName,
+                                    albumId: music.albumId,
+                                    translation: music.translation,
+                                  ),
+                                )
                                 .toList(),
                             'songDataModel': songDataModel,
                             'categoryID': 0,
@@ -137,7 +147,7 @@ class _NewSongState extends State<NewSong> {
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
-                                // Ø¨Ú© Ú¯Ø±Ø§Ù†Ø¯
+                                // Ã˜Â¨ÃšÂ© ÃšÂ¯Ã˜Â±Ã˜Â§Ã™â€ Ã˜Â¯
                                 Transform.scale(
                                   scale: 1.3,
                                   child: ImageFiltered(
@@ -152,7 +162,7 @@ class _NewSongState extends State<NewSong> {
                                   ),
                                 ),
 
-                                // Ù„Ø§ÛŒÙ‡ ØªÛŒØ±Ù‡
+                                // Ã™â€žÃ˜Â§Ã›Å’Ã™â€¡ Ã˜ÂªÃ›Å’Ã˜Â±Ã™â€¡
                                 Container(
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
@@ -166,7 +176,7 @@ class _NewSongState extends State<NewSong> {
                                   ),
                                 ),
 
-                                // Ú©Ø§ÙˆØ± Ø§ØµÙ„ÛŒ
+                                // ÃšÂ©Ã˜Â§Ã™Ë†Ã˜Â± Ã˜Â§Ã˜ÂµÃ™â€žÃ›Å’
                                 Center(
                                   child: Container(
                                     width: 220,

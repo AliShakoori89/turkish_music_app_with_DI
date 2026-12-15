@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
-import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import '../../Domain/entities/mini_player_entity.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
 import '../Bloc/song_control_bloc/audio_control_bloc.dart';
@@ -14,7 +14,7 @@ class PreviousButton extends StatelessWidget {
     required this.singerName,
   });
 
-  final List<AlbumDataMusicModel> albumSongs;
+  final List<MiniPlayerSongEntity> albumSongs;
   final int songID;
   final String singerName;
 

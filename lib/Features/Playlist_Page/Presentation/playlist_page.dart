@@ -6,7 +6,7 @@ import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../../../Core/Utils/widgets/song_card.dart';
 import '../../Play_Song_Page/Data/song_model.dart';
 import '../../Play_Song_Page/Presentation/play_song_page.dart';
-import '../../Singer_Page/Data/models/album_model.dart';
+import '../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import 'Bloc/play_list_bloc/bloc.dart';
 import 'Bloc/play_list_bloc/event.dart';
 import 'Bloc/play_list_bloc/state.dart';
@@ -62,10 +62,10 @@ class _PlaylistPageState extends State<PlaylistPage> {
                             translation:
                                 state.playlistSongs[index].translation);
 
-                        List<AlbumDataMusicModel> playListSongs = [];
+                        List<MiniPlayerSongEntity> playListSongs = [];
                         for (int i = 0; i < state.playlistSongs.length; i++) {
-                          AlbumDataMusicModel albumDataMusicModel =
-                              AlbumDataMusicModel(
+                          MiniPlayerSongEntity albumDataMusicModel =
+                              MiniPlayerSongEntity(
                                   id: state.playlistSongs[i].id,
                                   name: state.playlistSongs[i].name,
                                   imageSource:

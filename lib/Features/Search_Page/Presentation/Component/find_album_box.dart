@@ -1,9 +1,10 @@
-﻿import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../../Play_Song_Page/Data/song_model.dart';
+import '../../../Play_Song_Page/Domain/entities/mini_player_entity.dart';
 import '../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../../Singer_Page/Data/models/album_model.dart';
 import '../../../Singer_Page/Presentation/Bloc/album_bloc/bloc.dart';
@@ -69,7 +70,32 @@ class FindAlbumBox extends StatelessWidget {
                       'songImage': album.imageSource,
                       'albumID': songDataModel.albumId!,
                       'pageName': "SearchPage",
-                      'albumSongList': album.musics!,
+                      'albumSongList': album.musics!
+                          .map(
+                            (music) => MiniPlayerSongEntity(
+                          id: music.id,
+                          name: music.name,
+                          imageSource: music.imageSource,
+                          fileSource: music.fileSource,
+                          minute: music.minute,
+                          second: music.second,
+                          singerName: music.singerName,
+                          categories: music.categories
+                              ?.map(
+                                (category) => MiniPlayerCategoryEntity(
+                              id: category.id,
+                              imageSource: category.imageSource,
+                              title: category.title,
+                              creationDate: category.creationDate,
+                            ),
+                          )
+                              .toList(),
+                          albumId: music.albumId,
+                          album: music.album,
+                          translation: music.translation,
+                        ),
+                      )
+                          .toList(),
                       'songDataModel': songDataModel,
                       'categoryID': 0,
                       'translation': songDataModel.translation ?? '',
@@ -200,4 +226,3 @@ class _EmptyState extends StatelessWidget {
     );
   }
 }
-
