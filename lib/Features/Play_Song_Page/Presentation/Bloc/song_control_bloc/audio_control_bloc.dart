@@ -8,7 +8,6 @@ import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/bl
 import 'package:ritim/Features/Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../Domain/repositories/mini_player_repository.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
-import '../../../Data/models/mini_player_model.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/entities/recently_played_song_entity.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
 import '../play_button_state_bloc/bloc.dart';
@@ -16,6 +15,7 @@ import '../play_button_state_bloc/event.dart';
 import 'package:ritim/Features/Recently_Played_List_Page/Domain/useCases/save_recently_played_song.dart';
 import '../../../Domain/entities/current_song_entity.dart';
 import '../../../Domain/useCases/save_current_song.dart';
+import '../../../Domain/entities/mini_player_entity.dart';
 
 part 'audio_control_event.dart';
 part 'audio_control_state.dart';
@@ -275,8 +275,9 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
         ),
       );
 
+
       await miniPlayerRepo.saveToMiniPlayer(
-        MiniPlayerModel(
+        MiniPlayerEntity(
           songID: selectedSong.id,
           songName: selectedSong.name,
           songsSingerName: selectedSong.singerName,
@@ -286,10 +287,37 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
           second: selectedSong.second,
           categoryID: 0,
           albumID: selectedSong.albumId,
-          songList: album,
+          songList: album
+              .map(
+                (song) => MiniPlayerSongEntity(
+              id: song.id,
+              name: song.name,
+              imageSource: song.imageSource,
+              fileSource: song.fileSource,
+              minute: song.minute,
+              second: song.second,
+              singerName: song.singerName,
+              albumId: song.albumId,
+              album: song.album,
+              translation: song.translation,
+              categories: song.categories
+                  ?.map(
+                    (category) => MiniPlayerCategoryEntity(
+                  id: category.id,
+                  imageSource: category.imageSource,
+                  title: category.title,
+                  musics: category.musics,
+                  creationDate: category.creationDate,
+                ),
+              )
+                  .toList(),
+            ),
+          )
+              .toList(),
           translation: selectedSong.translation,
         ),
       );
+
 
       await audioHandler.play();
     } catch (e) {

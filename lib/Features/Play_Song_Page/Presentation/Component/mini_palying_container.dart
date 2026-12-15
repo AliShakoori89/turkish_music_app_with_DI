@@ -12,6 +12,8 @@ import '../play_song_page.dart';
 import '../Bloc/play_button_state_bloc/bloc.dart';
 import '../Bloc/play_button_state_bloc/event.dart';
 import '../Bloc/song_control_bloc/audio_control_bloc.dart';
+import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
+import '../../Domain/entities/mini_player_entity.dart';
 
 class MiniPlayingContainer extends StatefulWidget {
   const MiniPlayingContainer({super.key});
@@ -47,6 +49,38 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
     super.dispose();
   }
 
+
+  List<AlbumDataMusicModel> _mapToAlbumMusicModels(
+      List<MiniPlayerSongEntity> songs,
+      ) {
+    return songs.map((song) {
+      return AlbumDataMusicModel(
+        id: song.id,
+        name: song.name,
+        imageSource: song.imageSource,
+        fileSource: song.fileSource,
+        minute: song.minute,
+        second: song.second,
+        singerName: song.singerName,
+        albumId: song.albumId,
+        album: song.album,
+        translation: song.translation,
+        categories: song.categories
+            ?.map(
+              (category) => AlbumDataCategoriesModel(
+            id: category.id,
+            imageSource: category.imageSource,
+            title: category.title,
+            musics: category.musics,
+            creationDate: category.creationDate,
+          ),
+        )
+            .toList(),
+      );
+    }).toList();
+  }
+
+
   void _navigateToPlayer(BuildContext context) {
     BlocProvider.of<AudioControlBloc>(context).add(ResumeSongEvent());
     BlocProvider.of<PlayButtonStateBloc>(context)
@@ -65,6 +99,10 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
         categories: null,
         translation: currentSong.song!.translation);
 
+    final albumSongList = currentSong.song!.songList == null
+        ? <AlbumDataMusicModel>[]
+        : _mapToAlbumMusicModels(currentSong.song!.songList!);
+
     context.push(
       '/${PlaySongPage.routeName}',
       extra: {
@@ -75,7 +113,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
         'songImage': songDataModel.imageSource!,
         'albumID': songDataModel.albumId ?? 0,
         'pageName': 'miniPlayingContainer',
-        'albumSongList': currentSong.song!.songList,
+        'albumSongList': albumSongList,
         'songDataModel': songDataModel,
         'categoryID': currentSong.song!.categoryID,
         'translation': songDataModel.translation ?? '',
@@ -189,7 +227,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                                         context.read<AudioControlBloc>().add(
                                               PlayPreviousSongEvent(
                                                 currentAlbum:
-                                                    currentSong.song!.songList!,
+                                                _mapToAlbumMusicModels(currentSong.song!.songList!),
                                                 singerName: currentSong.song!
                                                         .songsSingerName ??
                                                     "",
@@ -212,7 +250,7 @@ class _MiniPlayingContainerState extends State<MiniPlayingContainer>
                                         context.read<AudioControlBloc>().add(
                                               PlayNextSongEvent(
                                                 currentAlbum:
-                                                    currentSong.song!.songList!,
+                                                _mapToAlbumMusicModels(currentSong.song!.songList!),
                                                 singerName: currentSong.song!
                                                         .songsSingerName ??
                                                     "",

@@ -1,9 +1,9 @@
 
 import 'dart:async';
-
+import '../../Domain/entities/mini_player_entity.dart';
 import '../../Domain/repositories/mini_player_repository.dart';
 import '../dataSources/mini_player_local_data_source.dart';
-import '../models/mini_player_model.dart';
+import '../mappers/mini_player_mapper.dart';
 
 class MiniPlayerRepositoryImpl implements MiniPlayerRepository {
   MiniPlayerRepositoryImpl(this._dataSource);
@@ -13,17 +13,20 @@ class MiniPlayerRepositoryImpl implements MiniPlayerRepository {
   final StreamController<bool> _miniPlayerController =
   StreamController<bool>.broadcast();
 
-  MiniPlayerModel? _song;
+  MiniPlayerEntity? _song;
 
   @override
-  MiniPlayerModel? get song => _song;
+  MiniPlayerEntity? get song => _song;
 
   @override
   Stream<bool> getMiniPlayerStream() => _miniPlayerController.stream;
 
   @override
-  Future<void> saveToMiniPlayer(MiniPlayerModel song) async {
-    await _dataSource.saveSong(song);
+  Future<void> saveToMiniPlayer(MiniPlayerEntity song) async {
+
+    final model = MiniPlayerMapper.toModel(song);
+
+    await _dataSource.saveSong(model);
 
     _song = song;
     _miniPlayerController.add(true);
@@ -31,11 +34,11 @@ class MiniPlayerRepositoryImpl implements MiniPlayerRepository {
 
   @override
   Future<void> loadLastSong() async {
-    final song = await _dataSource.loadSong();
+    final model  = await _dataSource.loadSong();
 
-    if (song == null) return;
+    if (model  == null) return;
 
-    _song = song;
+    _song = MiniPlayerMapper.toEntity(model);
     _miniPlayerController.add(true);
   }
 }

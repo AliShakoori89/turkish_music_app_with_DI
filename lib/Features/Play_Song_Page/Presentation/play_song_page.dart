@@ -7,7 +7,6 @@ import '../../../Core/DI/injection.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import 'package:ritim/Features/Singer_Page/Data/models/album_model.dart';
-import 'package:ritim/Features/Play_Song_Page/Data/models/mini_player_model.dart';
 import '../../../data/data_base/models/save_song_model.dart';
 import 'Bloc/play_button_state_bloc/bloc.dart';
 import 'Bloc/play_button_state_bloc/event.dart';
@@ -15,6 +14,7 @@ import 'Bloc/song_control_bloc/audio_control_bloc.dart';
 import 'Component/landscape/landscape_play_song_page.dart';
 import 'Component/portrait/portrait_play_song_page.dart';
 import 'package:ritim/Features/Play_Song_Page/Data/song_model.dart';
+import 'package:ritim/Features/Play_Song_Page/Domain/entities/mini_player_entity.dart';
 
 class PlaySongPage extends StatefulWidget {
   static String routeName = "PlaySongPage";
@@ -73,18 +73,46 @@ class PlaySongPageState extends State<PlaySongPage>
       List<AlbumDataMusicModel> songList =
           data['albumSongList'] as List<AlbumDataMusicModel>;
 
-      MiniPlayerModel song = MiniPlayerModel(
-          songID: songID,
-          songName: songName,
-          songsSingerName: singerName,
-          songImagePath: songImage,
-          songFilePath: songFile,
-          minute: songDataModel.minute,
-          second: songDataModel.second,
-          categoryID: categoryID,
-          albumID: albumID,
-          songList: songList,
-          translation: translation);
+
+      final MiniPlayerEntity song = MiniPlayerEntity(
+        songID: songID,
+        songName: songName,
+        songsSingerName: singerName,
+        songImagePath: songImage,
+        songFilePath: songFile,
+        minute: songDataModel.minute,
+        second: songDataModel.second,
+        categoryID: categoryID,
+        albumID: albumID,
+        songList: songList.map(
+              (item) => MiniPlayerSongEntity(
+            id: item.id,
+            name: item.name,
+            imageSource: item.imageSource,
+            fileSource: item.fileSource,
+            minute: item.minute,
+            second: item.second,
+            singerName: item.singerName,
+            albumId: item.albumId,
+            album: item.album,
+            translation: item.translation,
+            categories: item.categories
+                ?.map(
+                  (category) => MiniPlayerCategoryEntity(
+                id: category.id,
+                imageSource: category.imageSource,
+                title: category.title,
+                musics: category.musics,
+                creationDate: category.creationDate,
+              ),
+            )
+                .toList(),
+          ),
+        ).toList(),
+        translation: translation,
+      );
+
+      miniPlayerRepo.saveToMiniPlayer(song);
 
       miniPlayerRepo.saveToMiniPlayer(song);
       BlocProvider.of<PlaylistBloc>(context)

@@ -1,12 +1,12 @@
 
-import 'package:ritim/Features/Play_Song_Page/Data/models/mini_player_model.dart';
+import '../entities/mini_player_entity.dart';
 
 abstract interface class MiniPlayerRepository {
-  MiniPlayerModel? get song;
+  MiniPlayerEntity? get song;
 
   Stream<bool> getMiniPlayerStream();
 
-  Future<void> saveToMiniPlayer(MiniPlayerModel song);
+  Future<void> saveToMiniPlayer(MiniPlayerEntity song);
 
   Future<void> loadLastSong();
 }

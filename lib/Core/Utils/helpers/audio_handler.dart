@@ -1,9 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:just_audio/just_audio.dart';
-import '../../../Features/Play_Song_Page/Data/models/mini_player_model.dart';
-import '../../../Features/Singer_Page/Data/models/album_model.dart';
 import '../../../Features/Play_Song_Page/Domain/repositories/mini_player_repository.dart';
+import '../../../Features/Play_Song_Page/Domain/entities/mini_player_entity.dart';
 
 
 class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
@@ -66,6 +65,7 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     }
   }
 
+
   @override
   Future<void> skipToPrevious() async {
     if (_queue.isEmpty) return;
@@ -80,8 +80,8 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
     await _player.setUrl(_queue[_currentIndex].extras!['url']);
 
-    List<AlbumDataMusicModel> albumSongs = _queue.map((mediaItem) {
-      return AlbumDataMusicModel(
+    final List<MiniPlayerSongEntity> albumSongs = _queue.map((mediaItem) {
+      return MiniPlayerSongEntity(
         id: int.parse(mediaItem.id),
         name: mediaItem.title,
         singerName: mediaItem.artist,
@@ -91,23 +91,25 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
       );
     }).toList();
 
-    MiniPlayerModel song = MiniPlayerModel(
-        songID: int.parse(_queue[_currentIndex].id),
-        songName: _queue[_currentIndex].title,
-        songsSingerName: _queue[_currentIndex].artist,
-        songImagePath: _queue[_currentIndex].artUri.toString(),
-        songFilePath: _queue[_currentIndex].extras!['url'],
-        minute: _queue[_currentIndex].duration!.inMinutes.toString(),
-        second: _queue[_currentIndex].duration!.inSeconds.toString(),
-        categoryID: 0,
-        albumID: _queue[_currentIndex].extras!['albumID'],
-        songList: albumSongs,
-        translation: _queue[_currentIndex].extras!['translation']);
+    final song = MiniPlayerEntity(
+      songID: int.parse(_queue[_currentIndex].id),
+      songName: _queue[_currentIndex].title,
+      songsSingerName: _queue[_currentIndex].artist,
+      songImagePath: _queue[_currentIndex].artUri.toString(),
+      songFilePath: _queue[_currentIndex].extras!['url'],
+      minute: _queue[_currentIndex].duration!.inMinutes.toString(),
+      second: _queue[_currentIndex].duration!.inSeconds.toString(),
+      categoryID: 0,
+      albumID: _queue[_currentIndex].extras!['albumID'],
+      songList: albumSongs,
+      translation: _queue[_currentIndex].extras!['translation'],
+    );
 
     miniPlayerRepo.saveToMiniPlayer(song);
 
     await play();
   }
+
 
   @override
   Future<void> skipToNext() async {
@@ -123,33 +125,35 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
     await _player.setUrl(_queue[_currentIndex].extras!['url']);
 
-    List<AlbumDataMusicModel> albumSongs = _queue.map((mediaItem) {
-      return AlbumDataMusicModel(
-          id: int.parse(mediaItem.id),
-          name: mediaItem.title,
-          singerName: mediaItem.artist,
-          imageSource: mediaItem.artUri.toString(),
-          minute: mediaItem.duration!.inMinutes.toString(),
-          second: (mediaItem.duration!.inSeconds % 60).toString(),
-          album: mediaItem.album,
-          albumId: mediaItem.extras!['albumID'],
-          fileSource: mediaItem.extras!['url'],
-          categories: null,
-          translation: mediaItem.extras!['translation']);
+    final List<MiniPlayerSongEntity> albumSongs = _queue.map((mediaItem) {
+      return MiniPlayerSongEntity(
+        id: int.parse(mediaItem.id),
+        name: mediaItem.title,
+        singerName: mediaItem.artist,
+        imageSource: mediaItem.artUri.toString(),
+        minute: mediaItem.duration!.inMinutes.toString(),
+        second: (mediaItem.duration!.inSeconds % 60).toString(),
+        album: mediaItem.album,
+        albumId: mediaItem.extras!['albumID'],
+        fileSource: mediaItem.extras!['url'],
+        categories: null,
+        translation: mediaItem.extras!['translation'],
+      );
     }).toList();
 
-    MiniPlayerModel song = MiniPlayerModel(
-        songID: int.parse(_queue[_currentIndex].id),
-        songName: _queue[_currentIndex].title,
-        songsSingerName: _queue[_currentIndex].artist,
-        songImagePath: _queue[_currentIndex].artUri.toString(),
-        songFilePath: _queue[_currentIndex].extras!['url'],
-        minute: _queue[_currentIndex].duration!.inMinutes.toString(),
-        second: _queue[_currentIndex].duration!.inSeconds.toString(),
-        categoryID: 0,
-        albumID: _queue[_currentIndex].extras!['albumID'],
-        songList: albumSongs,
-        translation: _queue[_currentIndex].extras!['translation']);
+    final song = MiniPlayerEntity(
+      songID: int.parse(_queue[_currentIndex].id),
+      songName: _queue[_currentIndex].title,
+      songsSingerName: _queue[_currentIndex].artist,
+      songImagePath: _queue[_currentIndex].artUri.toString(),
+      songFilePath: _queue[_currentIndex].extras!['url'],
+      minute: _queue[_currentIndex].duration!.inMinutes.toString(),
+      second: _queue[_currentIndex].duration!.inSeconds.toString(),
+      categoryID: 0,
+      albumID: _queue[_currentIndex].extras!['albumID'],
+      songList: albumSongs,
+      translation: _queue[_currentIndex].extras!['translation'],
+    );
 
     miniPlayerRepo.saveToMiniPlayer(song);
 
