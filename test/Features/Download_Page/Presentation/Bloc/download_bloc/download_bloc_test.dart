@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ritim/Features/Download_Page/Domain/entities/download_platform.dart';
 import 'package:ritim/Features/Download_Page/Domain/repositories/download_repository.dart';
 import 'package:ritim/Features/Download_Page/Domain/useCases/download_file.dart';
 import 'package:ritim/Features/Download_Page/Presentation/Bloc/download_bloc/bloc.dart';
@@ -13,7 +13,7 @@ class FakeDownloadRepository implements DownloadRepository {
   Future<void> downloadFile({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   }) async {
     if (shouldThrow) {
       throw Exception('Download failed');
@@ -37,7 +37,7 @@ void main() {
   final event = DownloadFileEvent(
     songFilePath: 'https://example.com/song.mp3',
     songName: 'test_song',
-    platform: TargetPlatform.android,
+    platform: DownloadPlatform.android,
   );
 
   group('DownloadBloc', () {

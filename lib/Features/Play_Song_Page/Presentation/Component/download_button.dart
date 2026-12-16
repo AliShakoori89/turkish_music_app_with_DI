@@ -8,6 +8,7 @@ import '../../../Download_Page/Presentation/Bloc/download_bloc/bloc.dart';
 import '../../../Download_Page/Presentation/Bloc/download_bloc/event.dart';
 import '../../../Download_Page/Presentation/Bloc/download_bloc/state.dart';
 import '../../../../data/data_base/models/save_song_model.dart';
+import '../../../Download_Page/Domain/entities/download_platform.dart';
 
 class DownloadButton extends StatefulWidget {
   final String songFilePath;
@@ -24,15 +25,18 @@ class DownloadButton extends StatefulWidget {
 }
 
 class _DownloadButtonState extends State<DownloadButton> {
-  late TargetPlatform platform;
+  late DownloadPlatform platform;
 
   @override
   void initState() {
     super.initState();
+
     if (Platform.isAndroid) {
-      platform = TargetPlatform.android;
+      platform = DownloadPlatform.android;
+    } else if (Platform.isIOS) {
+      platform = DownloadPlatform.ios;
     } else {
-      platform = TargetPlatform.iOS;
+      platform = DownloadPlatform.other;
     }
   }
 

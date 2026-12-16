@@ -1,15 +1,15 @@
-import 'package:flutter/foundation.dart';
-import 'package:ritim/Features/Download_Page/Domain/repositories/download_repository.dart';
+import '../entities/download_platform.dart';
+import '../repositories/download_repository.dart';
 
 class DownloadFile {
   final DownloadRepository repository;
 
-  DownloadFile(this.repository);
+  const DownloadFile(this.repository);
 
   Future<void> call({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   }) {
     return repository.downloadFile(
       songFile: songFile,

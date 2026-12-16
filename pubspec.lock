@@ -65,14 +65,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.1.25"
-  baseflow_plugin_template:
-    dependency: "direct main"
-    description:
-      name: baseflow_plugin_template
-      sha256: fe5c9a11e1b3cef00fb385891b1064bd3560dc158dd94c73f0843235838758fc
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.2.1"
   bloc:
     dependency: transitive
     description:

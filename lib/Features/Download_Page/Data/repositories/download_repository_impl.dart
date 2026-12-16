@@ -1,5 +1,4 @@
-import 'package:flutter/foundation.dart';
-
+import '../../Domain/entities/download_platform.dart';
 import '../../Domain/repositories/download_repository.dart';
 import '../dataSources/download_data_source.dart';
 import '../dataSources/download_notification_service.dart';
@@ -17,7 +16,7 @@ class DownloadRepositoryImpl implements DownloadRepository {
   Future<void> downloadFile({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   }) async {
     await dataSource.downloadFile(
       songFile: songFile,

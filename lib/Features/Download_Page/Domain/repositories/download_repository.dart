@@ -1,9 +1,9 @@
-import 'package:flutter/foundation.dart';
+import '../entities/download_platform.dart';
 
 abstract class DownloadRepository {
   Future<void> downloadFile({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   });
 }

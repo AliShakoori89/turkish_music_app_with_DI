@@ -8,7 +8,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'Core/Const/app_router.dart';
-import 'Core/Servises/permission_service.dart';
 import 'package:ritim/Core/Utils/helpers/audio_handler.dart';
 import 'Core/Utils/widgets/error_internet_connection_page.dart';
 import 'Features/Authentication_Page/Presentation/authenticate_page.dart';
@@ -46,9 +45,6 @@ FutureOr<void> main() async {
   final MyAudioHandler audioHandler;
 
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Permissions
-  await PermissionService.requestStorage();
 
   // Load env
   await dotenv.load(fileName: ".env");

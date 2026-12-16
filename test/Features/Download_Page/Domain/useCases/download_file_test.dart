@@ -1,12 +1,12 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ritim/Features/Download_Page/Domain/entities/download_platform.dart';
 import 'package:ritim/Features/Download_Page/Domain/repositories/download_repository.dart';
 import 'package:ritim/Features/Download_Page/Domain/useCases/download_file.dart';
 
 class FakeDownloadRepository implements DownloadRepository {
   String? receivedSongFile;
   String? receivedSongName;
-  TargetPlatform? receivedPlatform;
+  DownloadPlatform? receivedPlatform;
 
   bool shouldThrow = false;
 
@@ -14,7 +14,7 @@ class FakeDownloadRepository implements DownloadRepository {
   Future<void> downloadFile({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   }) async {
     receivedSongFile = songFile;
     receivedSongName = songName;
@@ -39,15 +39,12 @@ void main() {
     await useCase(
       songFile: 'https://example.com/song.mp3',
       songName: 'test_song',
-      platform: TargetPlatform.android,
+      platform: DownloadPlatform.android,
     );
 
-    expect(
-      repository.receivedSongFile,
-      'https://example.com/song.mp3',
-    );
+    expect(repository.receivedSongFile, 'https://example.com/song.mp3');
     expect(repository.receivedSongName, 'test_song');
-    expect(repository.receivedPlatform, TargetPlatform.android);
+    expect(repository.receivedPlatform, DownloadPlatform.android);
   });
 
   test('should propagate repository exception', () async {
@@ -57,7 +54,7 @@ void main() {
       () => useCase(
         songFile: 'https://example.com/song.mp3',
         songName: 'test_song',
-        platform: TargetPlatform.android,
+        platform: DownloadPlatform.android,
       ),
       throwsA(isA<Exception>()),
     );

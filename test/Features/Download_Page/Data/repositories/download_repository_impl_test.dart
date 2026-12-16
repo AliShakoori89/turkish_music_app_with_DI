@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ritim/Features/Download_Page/Domain/entities/download_platform.dart';
 import 'package:ritim/Features/Download_Page/Data/dataSources/download_data_source.dart';
 import 'package:ritim/Features/Download_Page/Data/dataSources/download_notification_service.dart';
 import 'package:ritim/Features/Download_Page/Data/repositories/download_repository_impl.dart';
@@ -15,7 +15,7 @@ class FakeDownloadDataSource extends DownloadDataSource {
   Future<void> downloadFile({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   }) async {
     callCount++;
 
@@ -56,7 +56,7 @@ void main() {
 
   const songFile = 'https://example.com/song.mp3';
   const songName = 'test_song';
-  const platform = TargetPlatform.android;
+  const platform = DownloadPlatform.android;
 
   group('DownloadRepositoryImpl', () {
     test('should download file and show notification on success', () async {

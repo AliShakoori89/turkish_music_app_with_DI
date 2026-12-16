@@ -1,10 +1,17 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+import '../../Domain/entities/download_platform.dart';
 
 class DownloadDataSource {
+  static const MethodChannel _downloadChannel = MethodChannel(
+    'com.example.turkish_music_app/download',
+  );
+
   final Dio dio;
 
   DownloadDataSource({
@@ -14,31 +21,94 @@ class DownloadDataSource {
   Future<void> downloadFile({
     required String songFile,
     required String songName,
-    required TargetPlatform platform,
+    required DownloadPlatform platform,
   }) async {
-    final localPath = await _findLocalPath(platform);
+    final safeFileName = _sanitizeFileName(songName);
+    final fileName = '$safeFileName.mp3';
 
-    final savedDirectory = Directory(localPath);
+    final temporaryDirectory = await getTemporaryDirectory();
+    final temporaryFile = File(
+      '${temporaryDirectory.path}${Platform.pathSeparator}'
+      '${DateTime.now().microsecondsSinceEpoch}_$fileName',
+    );
 
-    if (!await savedDirectory.exists()) {
-      await savedDirectory.create(recursive: true);
+    try {
+      await dio.download(
+        songFile,
+        temporaryFile.path,
+        deleteOnError: true,
+      );
+
+      if (platform == DownloadPlatform.android) {
+        await _saveAndroidFile(
+          sourcePath: temporaryFile.path,
+          fileName: fileName,
+        );
+        return;
+      }
+
+      final directory = await getApplicationDocumentsDirectory();
+      final downloadDirectory = Directory(
+        '${directory.path}${Platform.pathSeparator}Download',
+      );
+
+      if (!await downloadDirectory.exists()) {
+        await downloadDirectory.create(recursive: true);
+      }
+
+      final destination = File(
+        '${downloadDirectory.path}${Platform.pathSeparator}$fileName',
+      );
+
+      await temporaryFile.copy(destination.path);
+    } finally {
+      if (await temporaryFile.exists()) {
+        await temporaryFile.delete();
+      }
+    }
+  }
+
+  Future<void> _saveAndroidFile({
+    required String sourcePath,
+    required String fileName,
+  }) async {
+    final sdkVersion = await _downloadChannel.invokeMethod<int>(
+      'getAndroidSdkInt',
+    );
+
+    if (sdkVersion == null) {
+      throw PlatformException(
+        code: 'ANDROID_VERSION_UNAVAILABLE',
+        message: 'Could not determine Android SDK version.',
+      );
     }
 
-    final filePath = '$localPath${Platform.pathSeparator}$songName.mp3';
+    if (sdkVersion < 29) {
+      final permissionStatus = await Permission.storage.request();
 
-    await dio.download(
-      songFile,
-      filePath,
+      if (!permissionStatus.isGranted) {
+        throw PlatformException(
+          code: 'STORAGE_PERMISSION_DENIED',
+          message: 'Storage permission is required to save the file.',
+        );
+      }
+    }
+
+    await _downloadChannel.invokeMethod<String>(
+      'saveToMusic',
+      {
+        'sourcePath': sourcePath,
+        'fileName': fileName,
+      },
     );
   }
 
-  Future<String> _findLocalPath(TargetPlatform platform) async {
-    if (platform == TargetPlatform.android) {
-      return '/sdcard/Music';
-    }
+  String _sanitizeFileName(String fileName) {
+    final sanitized = fileName
+        .replaceAll(RegExp(r'[<>:"/\\|?*\x00-\x1F]'), '_')
+        .trim()
+        .replaceAll(RegExp(r'[. ]+$'), '');
 
-    final directory = await getApplicationDocumentsDirectory();
-
-    return '${directory.path}${Platform.pathSeparator}Download';
+    return sanitized.isEmpty ? 'download' : sanitized;
   }
 }
