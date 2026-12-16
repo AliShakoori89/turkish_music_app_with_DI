@@ -117,6 +117,7 @@ import '../../Features/Recently_Played_List_Page/Data/repositories/recently_play
 import '../../Features/Recently_Played_List_Page/Domain/repositories/recently_play_song_repository.dart';
 import '../../Features/Recently_Played_List_Page/Domain/useCases/get_recently_played_songs.dart';
 import '../../Features/Recently_Played_List_Page/Domain/useCases/save_recently_played_song.dart';
+import '../../Features/Recently_Played_List_Page/Presentation/Bloc/recently_play_song_bloc/bloc.dart';
 
 // Search
 import '../../Features/Search_Page/Data/dataSources/search_remote_data_source.dart';
@@ -231,6 +232,14 @@ void configureDependencies({
   // Recently Played
   getIt.registerLazySingleton<RecentlyPlayedLocalDataSource>(
         () => RecentlyPlayedLocalDataSourceImpl(),
+  );
+
+  getIt.registerFactory<RecentlyPlaySongBloc>(
+        () => RecentlyPlaySongBloc(
+      recentlyPlaySongRepository: getIt<RecentlyPlaySongRepository>(),
+      getRecentlyPlayedSongs: getIt<GetRecentlyPlayedSongs>(),
+      saveRecentlyPlayedSong: getIt<SaveRecentlyPlayedSong>(),
+    ),
   );
 
   // Search
