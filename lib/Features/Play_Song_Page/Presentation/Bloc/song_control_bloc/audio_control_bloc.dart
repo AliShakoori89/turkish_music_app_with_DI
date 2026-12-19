@@ -79,8 +79,20 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
     on<PlaySongEvent>((event, emit) async {
       _currentSelectedSong = event.currentSong;
       _currentAlbum = event.currentAlbum;
-      await _playCurrentSong(emit);
-      emit(AudioPlayedState(songModel: _currentSelectedSong!));
+
+      emit(AudioControlLoadingState());
+
+      try {
+        await _playCurrentSong(emit);
+        emit(AudioPlayedState(songModel: _currentSelectedSong!));
+      } catch (e, stackTrace) {
+        if (kDebugMode) {
+          debugPrint('PlaySongEvent error: $e');
+          debugPrintStack(stackTrace: stackTrace);
+        }
+
+        emit(AudioControlErrorState(e.toString()));
+      }
     });
 
     on<PlaySelectedSongEvent>((event, emit) async {
@@ -254,6 +266,16 @@ class AudioControlBloc extends Bloc<AudioControlEvent, AudioControlState> {
           _currentMediaItem?.id != mediaItemToPlay.id ||
               _currentMediaItem?.extras?['url'] !=
                   mediaItemToPlay.extras?['url'];
+
+      final songUri = Uri.tryParse(mediaItemToPlay.extras?['url'] ?? '');
+
+      debugPrint('🎵 SELECTED SONG:');
+      debugPrint('ID: ${mediaItemToPlay.id}');
+      debugPrint('TITLE: ${mediaItemToPlay.title}');
+      debugPrint('DURATION: ${mediaItemToPlay.duration}');
+      debugPrint('URL HOST: ${songUri?.host}');
+      debugPrint('URL PATH: ${songUri?.path}');
+      debugPrint('SHOULD LOAD: $shouldLoadSong');
 
       if (shouldLoadSong) {
         await audioHandler.loadSong(mediaItemToPlay);

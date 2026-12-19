@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_pixels/image_pixels.dart';
 import '../../../Core/DI/injection.dart';
+import '../../../Core/Utils/widgets/custom_indicator.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/bloc.dart';
 import '../../Playlist_Page/Presentation/Bloc/play_list_bloc/event.dart';
 import '../../../data/data_base/models/save_song_model.dart';
@@ -206,8 +207,14 @@ class PlaySongPageState extends State<PlaySongPage>
                                 "This song has no translation"),
                   );
                 });
+          } else if (state is AudioControlErrorState) {
+            return Center(
+              child: Text(state.errorMessage),
+            );
           } else {
-            return const Center(child: Text('Something went wrong'));
+            return const Center(
+              child: CustomIndicator(),
+            );
           }
         }),
       )),

@@ -1,9 +1,10 @@
-﻿import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../Play_Song_Page/Data/song_model.dart';
 import '../../../../Play_Song_Page/Presentation/play_song_page.dart';
 import '../../../Data/models/album_model.dart';
+import '../../../Data/mappers/album_music_mapper.dart';
 import '../../../Domain/entities/singer_entity.dart';
 import '../../Bloc/album_bloc/state.dart';
 import '../singer_page_shimmer_container.dart';
@@ -162,7 +163,7 @@ class _AlbumCard extends StatelessWidget {
               'songImage': album.imageSource,
               'albumID': songDataModel.albumId!,
               'pageName': "SingerPage",
-              'albumSongList': album.musics!,
+              'albumSongList': AlbumMusicMapper.toMiniPlayerSongs(album.musics!),
               'songDataModel': songDataModel,
               'categoryID': 0,
               'translation': songDataModel.translation ?? '',

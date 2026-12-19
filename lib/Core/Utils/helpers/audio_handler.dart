@@ -18,7 +18,16 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   MyAudioHandler({
     required this.miniPlayerRepo,
   }) {
+
+
+
     _player.playerStateStream.listen((state) {
+
+      debugPrint(
+        '🎧 PLAYER STATE: playing=${state.playing}, '
+            'processing=${state.processingState}',
+      );
+
       playbackState.add(
         PlaybackState(
           controls: [
@@ -48,7 +57,15 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
           bufferedPosition: _player.bufferedPosition,
         ),
       );
-    });
+    },);
+
+    _player.playbackEventStream.listen(
+          (_) {},
+      onError: (Object error, StackTrace stackTrace) {
+        debugPrint('🔴 PLAYBACK STREAM ERROR: $error');
+        debugPrintStack(stackTrace: stackTrace);
+      },
+    );
   }
 
   @override
@@ -162,8 +179,11 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
 
   @override
   Future<void> play() async {
+    debugPrint('🔊 MyAudioHandler.play() CALLED');
+    debugPrintStack(label: 'PLAY CALL STACK');
+
     if (!_player.playing) {
-      await _player.play(); // فقط Play
+      await _player.play();
     }
   }
 

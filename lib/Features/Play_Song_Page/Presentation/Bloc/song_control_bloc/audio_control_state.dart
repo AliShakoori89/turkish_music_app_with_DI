@@ -5,6 +5,8 @@ class AudioControlState {}
 
 class AudioControlInitial extends AudioControlState {}
 
+class AudioControlLoadingState extends AudioControlState {}
+
 class AudioPlayedState extends AudioControlState {
   final SongDataModel songModel;
 

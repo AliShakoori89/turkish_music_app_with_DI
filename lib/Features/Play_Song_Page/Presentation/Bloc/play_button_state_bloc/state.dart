@@ -17,7 +17,7 @@ class PlayButtonState extends Equatable {
 
   static PlayButtonState initial() => const PlayButtonState(
         status: PlayButtonStatus.initial,
-        playButtonState: true,
+        playButtonState: false,
       );
 
   final PlayButtonStatus status;
