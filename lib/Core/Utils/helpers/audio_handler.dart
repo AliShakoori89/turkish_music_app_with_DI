@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:just_audio/just_audio.dart';
@@ -180,10 +182,16 @@ class MyAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   @override
   Future<void> play() async {
     debugPrint('🔊 MyAudioHandler.play() CALLED');
-    debugPrintStack(label: 'PLAY CALL STACK');
 
     if (!_player.playing) {
-      await _player.play();
+      unawaited(
+        _player.play().catchError(
+              (Object error, StackTrace stackTrace) {
+            debugPrint('🔴 PLAYER PLAY ERROR: $error');
+            debugPrintStack(stackTrace: stackTrace);
+          },
+        ),
+      );
     }
   }
 
